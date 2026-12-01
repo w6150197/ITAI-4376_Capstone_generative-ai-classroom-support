@@ -69,3 +69,47 @@ Next.js (App Router) · TypeScript · Tailwind CSS · Prisma + PostgreSQL · Nex
 - `prisma/` – database schema
 - `scripts/` – database seed scripts
 - `docs/` – project planning documents
+
+
+---
+
+# Update — December 1, 2026
+
+## Build decision (Dec 1, 2026)
+
+The **standalone build** (`standalone/index.html` — a single self-contained file) is now the
+primary build for this project, superseding the hosted demo as the version under test.
+
+Why: in the hosted build, generated hints could reach students **without teacher approval**,
+which breaks the project's central safety rule — the teacher approves everything a student
+sees. The standalone build's approval gate works: hints, activities, lesson plans, profile
+changes, and avatar/name changes all wait in the teacher's approval queue, and feedback
+wording (praise and encouragement) is pre-approved by the teacher in a wording bank before
+any student sees it.
+
+Known limits of the standalone build, stated plainly: lesson adaptations are generated
+on-device from student-profile rules rather than by a live model call; separate copies do
+not sync with each other; state clears when the tab closes.
+
+## What was added in this update
+
+- `standalone/index.html` — the primary build (teacher view with approval queue, parent /
+  teacher intake with questionnaire-or-essay paths, student stations, lesson planner with
+  teacher-selectable subjects, feedback wording bank with per-student sensory guard, and a
+  check-in alert after 3 wrong tries on a step).
+- `documents/` — the Milestone 4 resubmission and the Milestone 5 Integration and Test
+  Review (PDF + Word).
+- `test-logs/` — the team's own scenario test logs from December 1, 2026 (the acceptance
+  baseline for Milestones 4–5; 11 recorded runs, all run and timed by the team).
+
+## Raspberry Pi status
+
+The team's Raspberry Pi is the planned second compute layer. Pi verification (test plan
+PI01–PI07) is **blocked, not completed**: the device is with a teammate who could not be
+reached on Dec 1, 2026. No Pi results are claimed anywhere in the documents. A signed
+safety review is required before any hardware is operated, and none exists yet.
+
+## Thresholds
+
+The 90-second inactivity warning, 180-second inactivity alert, and 3-wrong-tries check-in
+threshold are **proposed** — they have not yet been confirmed by an educator.

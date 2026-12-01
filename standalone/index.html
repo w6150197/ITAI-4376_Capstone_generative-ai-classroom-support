@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>NeuroLearn AI — Shareable Edition</title>
+<style>
+:root{
+  --bg:#f6f7f4; --surface:#ffffff; --surface2:#eef3ef; --ink:#1c2b26; --muted:#5a6b64;
+  --line:#d8e0da; --teal:#0f766e; --teal-d:#0b5a54; --amber:#d97706; --amber-bg:#fef3c7;
+  --coral:#c2410c; --coral-bg:#ffedd5; --green:#15803d; --green-bg:#dcfce7;
+  --blue:#1d6fb8; --blue-bg:#dbeafe; --rose-bg:#ffe4e6; --shadow:0 2px 10px rgba(20,40,35,.08);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#101613; --surface:#1a211d; --surface2:#232c27; --ink:#e8efeb; --muted:#a7b5ad;
+    --line:#334139; --teal:#2dd4bf; --teal-d:#5eead4; --amber:#fbbf24; --amber-bg:#3a2f10;
+    --coral:#fb923c; --coral-bg:#3a2412; --green:#4ade80; --green-bg:#14301d;
+    --blue:#60a5fa; --blue-bg:#16283f; --rose-bg:#3a1d22; --shadow:0 2px 10px rgba(0,0,0,.4);}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem;width:100%}
+textarea{resize:vertical}
+label{font-weight:600;font-size:.9rem;display:block;margin:.7rem 0 .3rem}
+.wrap{max-width:1100px;margin:0 auto;padding:1rem 1rem 3rem}
+.topbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:.9rem 0 .4rem}
+.brand h1{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.brand p{margin:.15rem 0 0;color:var(--muted);font-size:.95rem}
+.badge{display:inline-block;background:var(--teal);color:#fff;font-size:.72rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;vertical-align:middle;margin-left:.4rem}
+@media (prefers-color-scheme: dark){.badge{color:#06231f}}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}
+.tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.55rem 1.1rem;font-weight:700}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme: dark){.tab[aria-selected="true"]{color:#06231f}}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.55rem 1rem;font-weight:700}
+.btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme: dark){.btn.primary{color:#06231f}}
+.btn.warn{background:var(--amber-bg);border-color:var(--amber);color:var(--ink)}
+.btn.small{padding:.35rem .7rem;font-size:.88rem}
+.btn:disabled{opacity:.5;cursor:default}
+.grid{display:grid;gap:1rem}
+@media(min-width:820px){.grid.cols2{grid-template-columns:1fr 1fr}.grid.cols3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1rem 1.1rem;box-shadow:var(--shadow)}
+.card h2,.card h3{margin-top:0}
+h2.sec{font-size:1.2rem;margin:1.6rem 0 .7rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;background:var(--surface2);margin:.1rem .15rem .1rem 0}
+.tag.avoid{background:var(--rose-bg)}
+.tag.comm{background:var(--blue-bg)}
+.pill{font-size:.78rem;font-weight:700;padding:.15rem .55rem;border-radius:999px}
+.pill.pending{background:var(--amber-bg)} .pill.ok{background:var(--green-bg);color:var(--green)}
+.pill.alert{background:var(--rose-bg);color:var(--coral)} .pill.idle{background:var(--amber-bg);color:var(--amber)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;color:#fff;flex:none}
+.notice{border-radius:var(--r);padding:.9rem 1rem;border:1px solid var(--line);background:var(--surface2)}
+.notice.amber{background:var(--amber-bg);border-color:var(--amber)}
+.notice.rose{background:var(--rose-bg);border-color:var(--coral)}
+.notice.good{background:var(--green-bg);border-color:var(--green)}
+.notice.calm{background:var(--blue-bg);border-color:var(--blue)}
+.hidden{display:none!important}
+.queue-item,.inbox-item{border:1px solid var(--line);border-radius:12px;padding:.8rem .9rem;margin:.6rem 0;background:var(--surface)}
+.lesson-step{border:2px solid var(--line);border-radius:var(--r);padding:1rem;margin:.7rem 0;background:var(--surface)}
+.lesson-step.active{border-color:var(--teal)}
+.bigq{font-size:1.5rem;font-weight:800;letter-spacing:.02em}
+.objects{font-size:1.7rem;letter-spacing:.3rem}
+.optbtn{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:.7rem 1.2rem;font-size:1.15rem;font-weight:800;min-width:64px}
+.optbtn:hover{border-color:var(--teal)}
+.modebtn{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:.4rem .85rem;font-weight:600;font-size:.9rem}
+.modebtn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media (prefers-color-scheme: dark){.modebtn[aria-pressed="true"]{color:#06231f}}
+canvas#drawpad{border:1px solid var(--line);border-radius:10px;background:#fff;width:100%;height:150px;touch-action:none}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:.2rem .7rem;font-size:.92rem}
+.kv dt{font-weight:700;color:var(--muted)} .kv dd{margin:0}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);padding-top:1rem}
+code{background:var(--surface2);padding:.1rem .4rem;border-radius:6px;font-size:.88em}
+ol.pi li{margin:.35rem 0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <h1>NeuroLearn AI<span class="badge">SHAREABLE</span></h1>
+      <p>Elementary lesson plans — maths, letters &amp; reading, shapes, science, feelings and daily routines — adapted to each autistic learner. ITAI 4376 capstone prototype (Group 3). All profiles on this page are fictional.</p>
+    </div>
+    <button class="btn primary" id="dlBtn" type="button">⬇ Download for Raspberry Pi</button>
+  </div>
+
+  <div class="notice" role="note">
+    <strong>How this copy works:</strong> this shareable edition is one single file. Send the link (or the downloaded file) to a teammate and everything runs in their browser — no account, no server. Anything typed here lives only in this tab and clears when it closes, and each person's copy is separate. Hints and adaptations are generated on-device from each student's saved profile, and <strong>nothing reaches a student until a teacher approves it</strong> — instant answer feedback (praise and encouragement) uses wording the teacher has pre-approved in the Feedback wording bank in Teacher view.<br>
+    <strong>Milestone 4 build (Dec 1, 2026):</strong> this standalone build is now the primary build for the Milestone 4 resubmission and Milestone 5 — chosen because the teacher approval gate works here, it can be updated directly, and the same file runs on the Raspberry Pi as the second compute layer. Known limits, stated plainly: adaptations are generated on-device from profile rules rather than a live model call, and separate copies do not sync.
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Choose a view">
+    <button class="tab" role="tab" id="tab-teacher" aria-selected="true" data-view="teacher">🧑‍🏫 Teacher</button>
+    <button class="tab" role="tab" id="tab-student" aria-selected="false" data-view="student">🧒 Student</button>
+    <button class="tab" role="tab" id="tab-parent" aria-selected="false" data-view="parent">👨‍👩‍👧 Parent / Caregiver</button>
+    <button class="tab" role="tab" id="tab-pi" aria-selected="false" data-view="pi">🍓 Raspberry Pi &amp; Sharing</button>
+  </nav>
+
+  <!-- ============ TEACHER VIEW ============ -->
+  <section id="view-teacher" role="tabpanel" aria-labelledby="tab-teacher">
+    <div class="grid cols3">
+      <div class="card"><h3 style="margin-bottom:.2rem">Class today</h3><p class="muted" style="margin:0" id="classLine">5 fictional elementary learners · Each student can be on a different subject — change it in Lesson plans below</p></div>
+      <div class="card"><h3 style="margin-bottom:.2rem">Papa AI</h3><p class="muted" style="margin:0">Your central helper. Drafts hints, activities and whole lesson plans from a student's profile — <strong>sensory limits outrank learning style</strong>, and you review and can edit every one before it goes out.</p></div>
+      <div class="card"><h3 style="margin-bottom:.2rem">Inactivity rule</h3><p class="muted" style="margin:0">90 seconds quiet = gentle warning · 180 seconds = teacher alert. Paused / on a break = no alert.</p></div>
+    </div>
+
+    <h2 class="sec">Lesson plans — change the subject</h2>
+    <div class="card" style="margin-bottom:1rem">
+      <h3 style="margin-top:0">📚 Pick a subject, make it theirs, approve it</h3>
+      <p class="small muted" style="margin-top:0">Built for elementary autistic learners: every plan has <strong>3 short steps, one idea at a time, a picture for every step, the same calm routine, and choice answers</strong> — no loud sounds, no flashing, no surprises. Choose a student and a subject, preview the steps, then draft it. The draft waits in the <strong>approval queue</strong> below, where you can <strong>edit the wording of every step</strong> before you approve it. Only then does that student's station change to the new subject. Each student can be on a different subject at the same time.</p>
+      <div class="grid cols2">
+        <div><label for="lpStudent" style="margin-top:0">Student</label><select id="lpStudent"></select></div>
+        <div><label for="lpSubject" style="margin-top:0">Subject</label><select id="lpSubject"></select></div>
+      </div>
+      <p class="small" id="lpCurrent" role="status" style="margin:.8rem 0 .2rem"></p>
+      <div id="lpPreview"></div>
+      <p class="row" style="margin-top:.8rem"><button class="btn primary" id="lpDraft" type="button">Draft this lesson — send to approval queue</button></p>
+      <p class="small muted" id="lpStatus" role="status"></p>
+    </div>
+
+    <h2 class="sec">Feedback wording — praise &amp; encouragement</h2>
+    <div class="card" style="margin-bottom:1rem">
+      <h3 style="margin-top:0">💛 The words students hear after they answer</h3>
+      <p class="small muted" style="margin-top:0">Every answer gets instant feedback: <strong>praise</strong> for a right answer and <strong>gentle encouragement</strong> for a not-yet answer — calm, short, try-again wording. Never failure language, never a score, never a red ✗. Feedback has to be instant, so it cannot wait in the approval queue the way a hint does. <strong>The approval gate works by pre-approval instead:</strong> a student only ever sees wording from this bank, and only the wording you have saved here. Edit any line, then choose <em>Save &amp; approve this wording</em> — unsaved edits are never shown to a student. Use <code>{name}</code> for the student's name and <code>{interest}</code> for their favourite topic, and the message is personalised for each learner. The <strong>sensory rule still applies per student</strong>: for a learner who avoids loud sounds, clapping and cheering words in praise are swapped for quiet praise automatically — check the preview below. <strong>Proposed threshold:</strong> after <strong>3 wrong tries in a row on one step</strong>, a “Check in” alert appears in the Teacher Monitor below for you to resolve; the student only sees calm wording that you will check in, plus the hint and break options. Like the 90s / 180s inactivity times, the 3-try threshold is proposed — not yet confirmed by an educator.</p>
+      <div class="grid cols2">
+        <div><h4 style="margin:.2rem 0 .4rem">Praise — for a right answer</h4><div id="fbPraise"></div></div>
+        <div><h4 style="margin:.2rem 0 .4rem">Encouragement — for a not-yet answer</h4><div id="fbEncourage"></div></div>
+      </div>
+      <label for="fbCheckin">After 3 wrong tries in a row — what the student sees</label>
+      <textarea id="fbCheckin" rows="2"></textarea>
+      <label for="fbAck">For work you check yourself (a drawing, or showing with objects)</label>
+      <textarea id="fbAck" rows="2"></textarea>
+      <p class="row" style="margin-top:.8rem"><button class="btn primary" id="fbSave" type="button">Save &amp; approve this wording</button><button class="btn" id="fbRestore" type="button">Restore starter wording</button></p>
+      <p class="small" id="fbStatus" role="status"></p>
+      <label for="fbPreviewStudent">Preview — exactly what this student would see</label>
+      <select id="fbPreviewStudent" style="max-width:320px"></select>
+      <div id="fbPreview" class="small" style="margin-top:.5rem"></div>
+    </div>
+
+    <div class="row between">
+      <h2 class="sec" style="margin:0">Student profiles</h2>
+      <div class="row"><span class="small muted" id="rosterStatus" role="status"></span><button class="btn small" id="loadExtras" type="button">Load 15 more test profiles (roster of 20)</button></div>
+    </div>
+    <div class="card" style="margin:.7rem 0 1rem">
+      <h3 style="margin-top:0">➕ Add a student</h3>
+      <p class="small muted">For a learner joining the class. This creates a <em>pending</em> entry in New student intake below — nothing becomes an active profile until you review the fields and approve it there. Once approved, the student appears here, can be selected in Student view, and can be assigned hints and adapted activities through the approval queue.</p>
+      <form id="aForm">
+        <div class="grid cols2">
+          <div><label for="aName">First name</label><input id="aName" required autocomplete="off"></div>
+          <div><label for="aComm">How they communicate best</label>
+            <select id="aComm"><option>Speaking in sentences</option><option>Short phrases</option><option>Mostly nonverbal — uses AAC / device</option><option>Gestures and pointing</option><option>Writing or typing</option></select></div>
+          <div><label for="aLearn">How they learn best</label>
+            <select id="aLearn"><option>Seeing pictures</option><option>Music and rhythm</option><option>Moving and doing</option><option>Step-by-step routines</option><option>Reading words</option></select></div>
+          <div><label for="aLikes">Favourite activities &amp; interests</label><input id="aLikes" autocomplete="off" placeholder="e.g. trains, stickers, dancing"></div>
+          <div><label for="aAvoid">Sounds, lights, or textures to avoid</label><input id="aAvoid" autocomplete="off"></div>
+          <div><label for="aBreaks">What helps them take a break?</label><input id="aBreaks" autocomplete="off"></div>
+        </div>
+        <label for="aNotes">Notes</label>
+        <textarea id="aNotes" rows="2"></textarea>
+        <p><button class="btn primary" type="submit">Add as pending — review in intake below</button></p>
+        <p class="small muted" id="aDone" role="status"></p>
+      </form>
+    </div>
+    <div class="grid cols2" id="studentCards"></div>
+
+    <h2 class="sec">Teacher Monitor</h2>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>✅ Approval queue <span class="pill pending" id="queueCount">0 waiting</span></h3>
+        <p class="small muted">Every AI hint, adapted activity and <strong>lesson plan</strong> waits here. Drafts are checked against that student's sensory profile first — <strong>sensory limits outrank learning style</strong> (for example, no clapping or buzzers for a student who is sensitive to loud sounds; a quiet substitute is used instead). <strong>You can edit the wording in the boxes</strong> — for a lesson plan, edit each step's question — shorten it, change the example, add your own words — and the student will see exactly your edited version, but only after you approve it. Approving a lesson plan switches that student's station to that subject. Reject it and it never reaches them.</p>
+        <div id="queueList"><p class="muted small">Nothing waiting. Ask for an adaptation from a Student station to see the gate work.</p></div>
+      </div>
+      <div class="card">
+        <h3>🔔 Activity &amp; inactivity</h3>
+        <div id="monitorList"></div>
+        <h4 style="margin:1rem 0 .3rem">💛 Check-in alerts <span class="pill pending" id="checkinCount">0 waiting</span></h4>
+        <p class="small muted" style="margin:.2rem 0">A check-in alert is sent when a student has <strong>3 wrong tries in a row on one step</strong> (proposed threshold). It is separate from “I need help” requests and from the inactivity alerts above — the student stays calm, and you mark each alert resolved after you have checked in with them.</p>
+        <div id="checkinList"><p class="muted small">No check-in alerts yet.</p></div>
+      </div>
+    </div>
+
+    <div class="grid cols2" style="margin-top:1rem">
+      <div class="card">
+        <h3>📥 New student intake <span class="pill pending" id="intakeCount">0 pending</span></h3>
+        <p class="small muted">Questionnaires and essays from Parent view — and students added with the Add a student form — land here as <em>pending</em>. Read, edit, and approve before anything becomes an active student profile.</p>
+        <div id="intakeList"><p class="muted small">No submissions yet.</p></div>
+      </div>
+      <div class="card">
+        <h3>✉️ Student answers inbox <span class="pill pending" id="inboxCount">0 new</span></h3>
+        <p class="small muted">Answers students send from their station appear here.</p>
+        <div id="inboxList"><p class="muted small">No answers yet.</p></div>
+      </div>
+    </div>
+
+    <h2 class="sec">Milestone 4 — Test runs &amp; change log</h2>
+    <div class="grid cols2">
+      <div class="card">
+        <h3>🧪 Scenario test log</h3>
+        <p class="small muted">Run each blueprint scenario yourselves — on this computer or on the Pi — and record what actually happened, with the real time it took. Entries live in this tab; download the log to keep it with the resubmission.</p>
+        <label for="tScenario">Scenario</label>
+        <select id="tScenario">
+          <option>SC1 · Profile exchange — fields preserved</option>
+          <option>SC2 · Help alerts — correct student, within 5 seconds</option>
+          <option>SC3 · Approval gate — nothing unapproved reaches a student</option>
+          <option>SC4 · Hint quality (rubric)</option>
+          <option>SC5 · Lesson adaptation — each profile gets a reviewable draft</option>
+          <option>Lesson plan · Teacher changed subject &amp; edited steps before approval</option>
+          <option>Feedback · Praise / encouragement shown from the teacher-approved bank; check-in alert after 3 wrong tries</option>
+          <option>SC6 · Inactivity — alert at 180–185s; none when active or paused</option>
+          <option>SC7 · AI-failure fallbacks</option>
+          <option>SC8 · End-to-end — no data leaks between students</option>
+        </select>
+        <div class="row">
+          <div style="flex:1;min-width:130px"><label for="tResult">Result</label>
+            <select id="tResult"><option>Pass</option><option>Fail</option><option>Blocked</option></select></div>
+          <div style="flex:1;min-width:130px"><label for="tSeconds">Time taken (seconds)</label>
+            <input id="tSeconds" type="number" min="0" step="0.1" placeholder="e.g. 182"></div>
+        </div>
+        <label for="tNote">What happened — device, who ran it, anything odd</label>
+        <input id="tNote" autocomplete="off" placeholder="e.g. Ran on the Pi 5, timed by Annette, alert fired at 182s">
+        <p class="row"><button class="btn primary small" id="tAdd" type="button">Add test entry</button>
+        <button class="btn small" id="tDownload" type="button">⬇ Download test log</button></p>
+        <p class="small" id="tSummary" role="status">No tests recorded yet this session.</p>
+        <div id="testList"></div>
+      </div>
+      <div class="card">
+        <h3>📝 Change log</h3>
+        <p class="small muted">Changes recorded as they happen — the screen or feature edited, what it did before, and what it does now.</p>
+        <div id="changeList"></div>
+        <label for="cWhat">Add an entry — screen / feature changed</label>
+        <input id="cWhat" autocomplete="off" placeholder="e.g. Student station — Pause button">
+        <label for="cBefore">Before</label>
+        <input id="cBefore" autocomplete="off" placeholder="What it did before">
+        <label for="cAfter">After</label>
+        <input id="cAfter" autocomplete="off" placeholder="What it does now">
+        <p class="row"><button class="btn primary small" id="cAdd" type="button">Add change entry</button>
+        <button class="btn small" id="cDownload" type="button">⬇ Download change log</button></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STUDENT VIEW ============ -->
+  <section id="view-student" role="tabpanel" aria-labelledby="tab-student" class="hidden">
+    <div class="row between">
+      <h2 style="margin:.4rem 0">Student stations</h2>
+      <label style="margin:0">I am…
+        <select id="studentPick" style="width:auto;margin-left:.4rem"></select>
+      </label>
+    </div>
+    <div id="station"></div>
+  </section>
+
+  <!-- ============ PARENT VIEW ============ -->
+  <section id="view-parent" role="tabpanel" aria-labelledby="tab-parent" class="hidden">
+    <div class="card">
+      <h2 style="margin-top:0">Tell us about your child</h2>
+      <p class="muted">Two ways to share — answer the questions, <strong>or</strong> skip them and write about your child in your own words. Either way, a teacher reads and approves everything before it becomes a student profile.</p>
+      <div class="row" role="group" aria-label="Choose how to share">
+        <button class="modebtn" id="modeQ" aria-pressed="true" type="button">Answer questions</button>
+        <button class="modebtn" id="modeE" aria-pressed="false" type="button">Write an essay instead</button>
+      </div>
+
+      <form id="qForm">
+        <label for="qName">Child's first name</label>
+        <input id="qName" required autocomplete="off">
+        <label for="qComm">How does your child communicate best?</label>
+        <select id="qComm"><option>Speaking in sentences</option><option>Short phrases</option><option>Mostly nonverbal — uses AAC / device</option><option>Gestures and pointing</option><option>Writing or typing</option></select>
+        <label for="qLearn">How do they learn best?</label>
+        <select id="qLearn"><option>Seeing pictures</option><option>Music and rhythm</option><option>Moving and doing</option><option>Step-by-step routines</option><option>Reading words</option></select>
+        <label for="qLikes">Favourite activities &amp; interests</label>
+        <input id="qLikes" placeholder="e.g. dinosaurs, drawing, songs" autocomplete="off">
+        <label for="qSensory">Sounds, lights, or textures to avoid</label>
+        <input id="qSensory" placeholder="e.g. loud clapping, bright flashing lights" autocomplete="off">
+        <label for="qBreaks">What helps them take a break?</label>
+        <input id="qBreaks" placeholder="e.g. quiet corner, headphones, a walk" autocomplete="off">
+        <label for="qNotes">Anything else the teacher should know?</label>
+        <textarea id="qNotes" rows="3"></textarea>
+        <p><button class="btn primary" type="submit">Send to teacher for review</button></p>
+        <p class="small muted" id="qDone" role="status"></p>
+      </form>
+
+      <form id="eForm" class="hidden">
+        <label for="eName">Child's first name</label>
+        <input id="eName" required autocomplete="off">
+        <label for="eText">Write about your child</label>
+        <textarea id="eText" rows="7" required placeholder="How they communicate, how they learn, what they love, sounds or situations to avoid, what helps them calm down… write as much or as little as you like."></textarea>
+        <p><button class="btn primary" type="submit">Read my essay &amp; send to teacher</button></p>
+        <div id="eResult" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ PI / SHARING VIEW ============ -->
+  <section id="view-pi" role="tabpanel" aria-labelledby="tab-pi" class="hidden">
+    <div class="grid cols2">
+      <div class="card">
+        <h2 style="margin-top:0">Share with a teammate</h2>
+        <ol class="pi">
+          <li>Send them this page's link — it opens in any browser, phone or computer.</li>
+          <li>Or use <strong>Download for Raspberry Pi</strong> (top of page) and send the file itself — it works offline once saved.</li>
+          <li>Each person runs their own copy: what a teammate types in theirs stays in their browser and doesn't sync back to yours.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2 style="margin-top:0">Run it on a Raspberry Pi</h2>
+        <ol class="pi">
+          <li>Download the file with the button at the top of this page.</li>
+          <li>Copy <code>neurolearn-shareable.html</code> to the Pi (USB stick, email, or network share).</li>
+          <li>Double-click it, or open it in Chromium: <code>chromium-browser neurolearn-shareable.html</code></li>
+          <li>For a classroom kiosk, launch full-screen: <code>chromium-browser --kiosk neurolearn-shareable.html</code></li>
+          <li>No internet, account, or install needed after the copy — profiles and lessons are built into the file.</li>
+        </ol>
+        <p class="small muted">The Pi is the second compute layer of this same system — not a separate version to compare against. When you run it there, record what happens in the Milestone 4 test log (Teacher view), even if something breaks.</p>
+        <p><button class="btn primary" id="dlBtn2" type="button">⬇ Download the file</button></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    NeuroLearn AI — shareable prototype for ITAI 4376 (Annette Bazan &amp; Natalia Solorzano, Group 3). Fictional students only; no real student data. Adaptations are generated on this device from each profile and always pass teacher review first.
+  </footer>
+</div>
+
+<script>
+var STUDENTS = [
+ {id:"maya", name:"Maya", pronouns:"she/her", color:"#0f766e", comm:"Speaking in sentences", learn:"Seeing pictures", likes:"Drawing, animals, picture books", likesKey:"drawing and animals", avoid:["Sudden loud noises"], breaks:"Drawing at the calm table", notes:"Loves being the line leader. Works best with a picture schedule."},
+ {id:"amara", name:"Amara", pronouns:"she/her", color:"#b45309", comm:"Mostly nonverbal — AAC device", learn:"Music and rhythm", likes:"Songs, drumming, rhythm games", likesKey:"music and rhythm", avoid:["Loud clapping","Sudden loud sounds"], breaks:"Headphones with a favourite song", notes:"Answers by tapping her AAC board or pointing. Count along to a beat — never surprise her with loud group cheers."},
+ {id:"liam", name:"Liam", pronouns:"he/him", color:"#1d6fb8", comm:"Short phrases", learn:"Moving and doing", likes:"Blocks, trucks, building", likesKey:"building with blocks", avoid:["Long sitting without a movement break"], breaks:"Wall push-ups or a short walk", notes:"Learns by touching and moving objects. Keep instructions to one step at a time."},
+ {id:"zoe", name:"Zoe", pronouns:"she/her", color:"#be185d", comm:"Speaking in sentences", learn:"Step-by-step routines", likes:"Puzzles, sorting, patterns", likesKey:"puzzles and patterns", avoid:["Unannounced changes to the routine"], breaks:"A quiet puzzle in the reading corner", notes:"Thrives on predictable steps. Warn her before any change: 'First this, then that.'"},
+ {id:"alex", name:"Alex", pronouns:"they/them", color:"#4d7c0f", comm:"Writing and typing", learn:"Reading words", likes:"Space, facts, word games", likesKey:"space facts", avoid:["Bright flashing lights"], breaks:"Reading a fact book quietly", notes:"Prefers to type answers rather than say them out loud. Loves a space fact as a reward."}
+];
+/* 15 extra fictional profiles, loaded on demand for the 20-student acceptance-scenario roster */
+var EXTRA_STUDENTS = [
+ {id:"noah", name:"Noah", pronouns:"he/him", color:"#0369a1", comm:"Speaking in sentences", learn:"Seeing pictures", likes:"Trains, maps, stickers", likesKey:"trains", avoid:["Sudden loud noises"], breaks:"Looking at a train book", notes:"Counts well when each step has a picture cue."},
+ {id:"sofia", name:"Sofia", pronouns:"she/her", color:"#be185d", comm:"Short phrases", learn:"Music and rhythm", likes:"Dancing, songs, scarves", likesKey:"dancing and songs", avoid:["Loud clapping"], breaks:"A short dance to one song", notes:"Echoes the last word of instructions — check she heard the whole step."},
+ {id:"ethan", name:"Ethan", pronouns:"he/him", color:"#b45309", comm:"Speaking in sentences", learn:"Moving and doing", likes:"Soccer, running, timers", likesKey:"soccer", avoid:["Long sitting without a movement break"], breaks:"Kicking a ball against the wall", notes:"Races the timer — keep tasks short and timed kindly."},
+ {id:"ruby", name:"Ruby", pronouns:"she/her", color:"#b91c1c", comm:"Gestures and pointing", learn:"Seeing pictures", likes:"Bubbles, water play, red things", likesKey:"bubbles", avoid:["Bright flashing lights","Being rushed"], breaks:"Watching bubbles in the calm corner", notes:"Points to choose. Offer two picture options at a time, no more."},
+ {id:"owen", name:"Owen", pronouns:"he/him", color:"#0e7490", comm:"Writing and typing", learn:"Step-by-step routines", likes:"Lego instructions, lists, calendars", likesKey:"building from instructions", avoid:["Unannounced changes to the routine"], breaks:"Checking the class calendar quietly", notes:"Copies the example exactly first, then tries his own."},
+ {id:"isla", name:"Isla", pronouns:"she/her", color:"#a16207", comm:"Speaking in sentences", learn:"Reading words", likes:"Poems, rhymes, word searches", likesKey:"rhymes and poems", avoid:["Sudden loud noises"], breaks:"Reading a poem in the library nook", notes:"Turns number problems into rhymes to remember them."},
+ {id:"caleb", name:"Caleb", pronouns:"he/him", color:"#15803d", comm:"Mostly nonverbal — AAC device", learn:"Seeing pictures", likes:"Dinosaurs, digging, sand", likesKey:"dinosaurs", avoid:["Loud clapping","Crowded noisy rooms"], breaks:"Headphones and a dinosaur figure", notes:"Uses his AAC device in short bursts — wait for the full message before replying."},
+ {id:"nora", name:"Nora", pronouns:"she/her", color:"#7c2d12", comm:"Short phrases", learn:"Step-by-step routines", likes:"Cooking, measuring, recipes", likesKey:"cooking and measuring", avoid:["Unannounced changes to the routine"], breaks:"Washing hands and a drink of water", notes:"Loves real measuring cups for counting practice."},
+ {id:"eli", name:"Eli", pronouns:"he/him", color:"#1d6fb8", comm:"Speaking in sentences", learn:"Music and rhythm", likes:"Drums, beatboxing, marching", likesKey:"drumming", avoid:["Long sitting without a movement break"], breaks:"Marching a lap of the hall", notes:"Keeps a beat with a pencil — channel it into counting on the beat."},
+ {id:"priya", name:"Priya", pronouns:"she/her", color:"#c2410c", comm:"Speaking in sentences", learn:"Seeing pictures", likes:"Rangoli patterns, colours, beads", likesKey:"colour patterns", avoid:["Bright flashing lights"], breaks:"Sorting beads by colour", notes:"Spots patterns fast; show the picture array before the numbers."},
+ {id:"marcus", name:"Marcus", pronouns:"he/him", color:"#4d7c0f", comm:"Short phrases", learn:"Moving and doing", likes:"Basketball, jumping, chalk", likesKey:"basketball", avoid:["Sudden loud noises"], breaks:"Shooting hoops at the small basket", notes:"Counts jumps and shots — movement first, worksheet second."},
+ {id:"luna", name:"Luna", pronouns:"she/her", color:"#0369a1", comm:"Writing and typing", learn:"Reading words", likes:"Moon, stars, night animals", likesKey:"the moon and stars", avoid:["Bright flashing lights"], breaks:"Drawing the moon phases", notes:"Types long answers happily; keep spoken answers optional."},
+ {id:"jonah", name:"Jonah", pronouns:"he/him", color:"#0f766e", comm:"Gestures and pointing", learn:"Moving and doing", likes:"Playdough, squeezing, building towers", likesKey:"playdough", avoid:["Being rushed","Sticky textures on hands"], breaks:"Squeezing a stress ball", notes:"Points and builds to answer. Wipe hands before tablet work."},
+ {id:"tessa", name:"Tessa", pronouns:"she/her", color:"#be185d", comm:"Speaking in sentences", learn:"Step-by-step routines", likes:"Board games, turn-taking, dice", likesKey:"board games and dice", avoid:["Unannounced changes to the routine"], breaks:"Rolling dice in the quiet corner", notes:"Dice games are her best counting practice — rules first, then play."},
+ {id:"sam", name:"Sam", pronouns:"they/them", color:"#a16207", comm:"Short phrases", learn:"Music and rhythm", likes:"Ukulele, humming, nature sounds", likesKey:"nature sounds", avoid:["Loud clapping","Sudden loud sounds"], breaks:"Listening to rain sounds with headphones", notes:"Hums while working — a good sign. Sudden cheers startle them."}
+];
+/* ---------- Lesson library — elementary subjects for autistic learners ----------
+   Every plan: 3 short steps, one idea at a time, a picture for every step,
+   calm predictable wording, choice answers. No loud sounds, no flashing,
+   no unannounced changes built into any step. The teacher picks the subject
+   per student, edits every step in the approval queue, and only an approval
+   switches that student's station to the new subject. */
+var LESSON_LIBRARY = [
+ {id:"count-add", subject:"Maths — Counting & Adding", topic:"Counting to 10 and adding within 10", steps:[
+  {title:"Step 1 · Counting", q:"Count the apples. How many are there?", visual:"🍎 🍎 🍎 🍎 🍎", options:["4","5","6"], answer:"5", skill:"counting"},
+  {title:"Step 2 · Adding", q:"There are 3 birds. 2 more land on the branch. How many birds now?", visual:"🐦 🐦 🐦  +  🐦 🐦", options:["4","5","6"], answer:"5", skill:"addition"},
+  {title:"Step 3 · Adding", q:"You have 4 crayons. Your friend gives you 3 more. How many crayons do you have?", visual:"🖍️ 🖍️ 🖍️ 🖍️  +  🖍️ 🖍️ 🖍️", options:["6","7","8"], answer:"7", skill:"addition"}
+ ]},
+ {id:"letters", subject:"English — Letters & Sounds", topic:"Letter sounds and first words", steps:[
+  {title:"Step 1 · Letter A", q:"This is the letter A. A says 'a', like apple. Which picture starts with A?", visual:"A · 🍎 🐶 🚗", options:["Apple","Dog","Car"], answer:"Apple", skill:"letters"},
+  {title:"Step 2 · Letter B", q:"This is the letter B. B says 'b', like bird. Which word starts with B?", visual:"B · 🐦 🐱 🐟", options:["Bird","Cat","Fish"], answer:"Bird", skill:"letters"},
+  {title:"Step 3 · First word", q:"Look at the picture. Which word matches the picture?", visual:"🐶", options:["dog","cat","sun"], answer:"dog", skill:"reading"}
+ ]},
+ {id:"reading", subject:"English — Words & Sentences", topic:"Sight words and one short sentence at a time", steps:[
+  {title:"Step 1 · Sight word", q:"This word is 'the'. Tap the word that says 'the'.", visual:"the", options:["the","cat","and"], answer:"the", skill:"reading"},
+  {title:"Step 2 · Short sentence", q:"Read: 'The cat sat.' Who sat?", visual:"🐱 The cat sat.", options:["The cat","The dog","The bird"], answer:"The cat", skill:"reading"},
+  {title:"Step 3 · Short sentence", q:"Read: 'Sam has a red ball.' What colour is the ball?", visual:"🔴 Sam has a red ball.", options:["Red","Blue","Green"], answer:"Red", skill:"reading"}
+ ]},
+ {id:"shapes", subject:"Maths — Shapes, Colours & Patterns", topic:"Naming shapes, sorting by colour, finishing a pattern", steps:[
+  {title:"Step 1 · Shapes", q:"Look at the shape. It has 3 sides. What is it called?", visual:"🔺", options:["Triangle","Square","Circle"], answer:"Triangle", skill:"shapes"},
+  {title:"Step 2 · Sorting by colour", q:"Which one is the same colour as the apple?", visual:"🍎 🔴 🔵 🟢", options:["Red circle","Blue circle","Green circle"], answer:"Red circle", skill:"sorting"},
+  {title:"Step 3 · Patterns", q:"Finish the pattern: red, blue, red, blue, red, … What comes next?", visual:"🔴 🔵 🔴 🔵 🔴 ?", options:["Blue","Red","Green"], answer:"Blue", skill:"patterns"}
+ ]},
+ {id:"science", subject:"Science — Animals & Habitats", topic:"Animals and where they live", steps:[
+  {title:"Step 1 · Animal homes", q:"A fish lives in water. Where does a fish live?", visual:"🐟 💧", options:["In water","In a tree","In the sand"], answer:"In water", skill:"science"},
+  {title:"Step 2 · Animal homes", q:"A bird makes a nest. Where is a bird's nest?", visual:"🐦 🌳", options:["In a tree","Under the sea","In a cave"], answer:"In a tree", skill:"science"},
+  {title:"Step 3 · What animals eat", q:"A rabbit eats plants. What does a rabbit eat?", visual:"🐰 🥕", options:["Carrots and plants","Meat","Fish"], answer:"Carrots and plants", skill:"science"}
+ ]},
+ {id:"feelings", subject:"Feelings & Friends — Social Stories", topic:"Naming feelings and one kind next step", steps:[
+  {title:"Step 1 · Naming a feeling", q:"Look at the face. The mouth turns up and the eyes smile. How does this person feel?", visual:"😊", options:["Happy","Sad","Cross"], answer:"Happy", skill:"feelings"},
+  {title:"Step 2 · A quiet feeling", q:"Story: 'It is noisy. I cover my ears. I need quiet.' What can this person do next?", visual:"🙉 → 🤫", options:["Go to the quiet corner","Shout louder","Run away"], answer:"Go to the quiet corner", skill:"feelings"},
+  {title:"Step 3 · Taking turns", q:"Story: 'First Maya plays. Then it is my turn.' Who plays first?", visual:"1️⃣ Maya · 2️⃣ Me", options:["Maya","Me","The teacher"], answer:"Maya", skill:"social"}
+ ]},
+ {id:"routines", subject:"My Day — Routines & Life Skills", topic:"First / then sequencing for the school day", steps:[
+  {title:"Step 1 · First and then", q:"First we wash our hands. Then we eat lunch. What do we do first?", visual:"🧼 → 🍽️", options:["Wash hands","Eat lunch","Go home"], answer:"Wash hands", skill:"routines"},
+  {title:"Step 2 · Getting ready", q:"Put it in order: first socks, then shoes. What goes on first?", visual:"🧦 → 👟", options:["Socks","Shoes","Hat"], answer:"Socks", skill:"routines"},
+  {title:"Step 3 · At school", q:"The picture schedule says: first work, then break. What comes after work?", visual:"✏️ → ⏸️", options:["A break","More work","Lunch"], answer:"A break", skill:"routines"}
+ ]}
+];
+var LESSON = LESSON_LIBRARY[0].steps;
+function libraryEntry(id){ return LESSON_LIBRARY.filter(function(x){return x.id===id;})[0] || LESSON_LIBRARY[0]; }
+function cloneSteps(steps){ return steps.map(function(st){ return {title:st.title, q:st.q, visual:st.visual, options:st.options.slice(), answer:st.answer, skill:st.skill}; }); }
+function defaultLessonPlan(){ var e = LESSON_LIBRARY[0]; return { subjectId:e.id, subject:e.subject, topic:e.topic, steps:cloneSteps(e.steps), support:"" }; }
+function getStudentLesson(id){ if(!state.studentLesson) state.studentLesson = {}; if(!state.studentLesson[id]) state.studentLesson[id] = defaultLessonPlan(); return state.studentLesson[id]; }
+function lessonSupportNote(s){
+  var parts = [];
+  if(/pictures/i.test(s.learn)) parts.push("Show the picture for each step first and point together.");
+  else if(/Music/.test(s.learn)) parts.push(isLoudSensitive(s) ? "Use a quiet visual beat or soft finger taps — no clapping or loud sounds for this student." : "A quiet steady beat can help counting and rhythm steps.");
+  else if(/Moving/.test(s.learn)) parts.push("Let them show answers with real objects or movement where the step allows it.");
+  else if(/routines/i.test(s.learn)) parts.push("Keep the same order every time and use First / Then language.");
+  else if(/Reading/.test(s.learn)) parts.push("Let them read each step quietly first before answering.");
+  if(/AAC/.test(s.comm)) parts.push("Answers can come by AAC board or pointing — no speaking needed.");
+  else if(/typing/i.test(s.comm)) parts.push("Answers can be typed instead of spoken.");
+  else if(/Short phrases/.test(s.comm)) parts.push("One short instruction at a time; wait for the full answer.");
+  if(isLoudSensitive(s)) parts.push("Kept quiet and calm for this student's sensory profile — sensory limits outrank learning style.");
+  return parts.join(" ");
+}
+function makeLessonDraft(s, entry){
+  var steps = cloneSteps(entry.steps);
+  steps.forEach(function(st){ st.q = applySensoryGuard(st.q, s); });
+  return { type:"lesson", kind:"Lesson plan — " + entry.subject, studentId:s.id, studentName:s.name,
+    subjectId:entry.id, subject:entry.subject, topic:entry.topic, steps:steps,
+    support:lessonSupportNote(s), sensoryApplied:isLoudSensitive(s), sensoryNote:sensoryNoteFor(s, "Lesson plan"),
+    text: entry.subject + " for " + s.name + ": " + steps.map(function(st){return st.q;}).join(" | ") };
+}
+/* ---------- Feedback wording bank (teacher pre-approved) ----------
+   Feedback must be instant, so it cannot wait in the approval queue.
+   The gate therefore works by pre-approval: students only ever see
+   wording from this bank, and only the wording the teacher has saved
+   in Teacher view → Feedback wording. Every message is personalised
+   ({name}, {interest}) and passed through the same sensory guard as
+   hints, per student, before it is shown. */
+function defaultFeedbackBank(){
+  return {
+    praise:[
+      "Well done, {name}. That is right.",
+      "You did it, {name}. Great work.",
+      "Yes, {name}. That is the right answer. You kept going.",
+      "Good work, {name}. Give yourself a clap — you earned it, thinking about {interest}."
+    ],
+    encourage:[
+      "Good trying, {name}. That is not the answer yet. You can try again.",
+      "You are working hard, {name}. Look at the pictures and try once more.",
+      "Nearly there, {name}. Take your time. One step at a time.",
+      "It is okay, {name}. Trying is how we learn. You can ask for a hint."
+    ],
+    checkIn:"You tried 3 times, {name}. That is hard work. Your teacher will come and check in with you. You can ask for a hint or take a break while you wait.",
+    ack:"Thank you, {name}. Your teacher can see your work. Good showing."
+  };
+}
+function feedbackTextFor(s, template){
+  var t = String(template || "").split("{name}").join(s.name).split("{interest}").join(s.likesKey || "your favourite things");
+  return applySensoryGuard(t, s);
+}
+function pickBankMessage(s, list){
+  var clean = (list || []).filter(function(m){ return String(m).trim(); });
+  if(!clean.length) clean = defaultFeedbackBank().praise;
+  state.fbCount[s.id] = (state.fbCount[s.id] || 0) + 1;
+  return feedbackTextFor(s, clean[(state.fbCount[s.id] - 1) % clean.length]);
+}
+/* Proposed threshold: 3 wrong tries in a row on the current step sends
+   a check-in alert to the Teacher Monitor (proposed, like 90s / 180s). */
+function pushCheckIn(s, step, plan){
+  var exists = state.checkIns.some(function(c){ return !c.resolved && c.studentId===s.id && c.stepTitle===step.title && c.subject===(plan?plan.subject:""); });
+  if(exists) return;
+  state.checkIns.push({ studentId:s.id, studentName:s.name, stepTitle:step.title, subject: plan ? plan.subject : "", when:new Date().toLocaleTimeString(), resolved:false });
+}
+var state = { queue:[], intake:[], inbox:[], sent:{}, approved:{}, lastActive:{}, paused:{}, step:{}, answerMode:{}, warned:{}, alerted:{}, studentLesson:{}, feedbackBank:defaultFeedbackBank(), checkIns:[], lastFeedback:{}, streak:{}, checkInFlag:{}, fbCount:{}, tests:[], changes:[
+ {date:"2026-12-01", what:"Primary build decision", before:"Two builds in play — the hosted Abacus.AI demo (named as the Milestone 5 selection in the project companion) and this standalone file.", after:"This standalone build is the primary build for the Milestone 4 resubmission and Milestone 5: its teacher approval gate works, it can be edited directly, and the same file runs on the Raspberry Pi as the second compute layer. Known limits: adaptations are generated on-device from profile rules (not a live model call) and separate copies do not sync."},
+ {date:"2026-12-01", what:"Parent intake → student profile (Teacher view)", before:"Approving an intake only changed its label to “Approved ✓ (demo profile noted)” — no student profile was created, so the learner never appeared in the class list and never got a station.", after:"Approving now creates a real, active profile. The teacher first checks and edits the fields that carry over (name, communication, learning style, interests, things to avoid, breaks, notes); on approval the learner appears under Student profiles and in the Student station picker, with a working station, inactivity tracking, and access to the approval queue."},
+ {date:"2026-12-01", what:"Milestone 4 test log & change log (Teacher view)", before:"The demo had nowhere to record scenario runs or changes as they happened.", after:"Teacher view now has a scenario test log (SC1–SC8, result, time in seconds, notes, downloadable) and this dated change log (also downloadable), so trial results and edits are recorded during the work instead of reconstructed afterward."},
+ {date:"2026-12-01", what:"Add a student & 20-profile test roster (Teacher view)", before:"Only the parent intake could start a new profile, and only 5 fictional profiles existed, so the acceptance scenarios could not be run with a full class.", after:"A teacher Add a student form now creates a pending intake that becomes an active, selectable profile on approval — the same gate as parent submissions. A roster control loads 15 more fictional Grade 3 profiles (20 total) for scenario testing and removes them again without disturbing the original 5."},
+ {date:"2026-12-01", what:"Student name & avatar proposals (Student view)", before:"Students could not personalise how they appear; names and avatars were fixed in the profile.", after:"Each station has a “Make it yours” panel: the student drafts a display name, avatar colour, and picture, and sends it to the teacher approval queue with a preview. Only an approval changes the live profile — pending or rejected proposals never appear on the student's card, station, or the teacher monitor."},
+ {date:"2026-12-01", what:"Teacher editing of hints & adapted activities (Approval queue)", before:"The teacher could only approve or reject a Papa AI hint or adapted activity exactly as drafted — there was no way to fix wording, shorten it, or add their own example before it reached the student.", after:"Each hint and adapted activity in the approval queue now opens in an editable text box. The teacher can rewrite it, the edited version is what the student receives on approval (marked “Edited by your teacher” in the student station), the original AI draft is kept underneath for comparison with a one-click restore, and an empty edit cannot be approved. Avatar proposals are unchanged — still approve/reject only."},
+ {date:"2026-12-01", what:"Sensory limits outrank learning style (Hint & activity drafting)", before:"A music/rhythm draft could use clapping even for a student whose profile says she does not like loud noises — for example a clapping-based hint for a loud-sensitive learner — because the learning-style element was chosen without checking the sensory profile first, and one version used the same clap-free wording for everyone.", after:"Drafting now checks that student's own profile first, per student. If the profile lists loud-noise sensitivity or a related trigger (loud clapping, sudden loud sounds/noises, noisy rooms, buzzers), the draft uses no clapping, buzzers or other loud-sound elements and substitutes a quiet equivalent — soft finger taps, a visual beat / counting line, silent movement — even for music/rhythm learners. Students without that sensitivity (e.g. a music learner with no loud-sound trigger) may still receive clapping/rhythm versions. The approval queue shows a “Sensory rule applied” note to the teacher explaining the substitution, the finished text is passed through the same guard as a safety net, and the teacher can still edit the adapted draft in the queue before approving it."},
+ {date:"2026-12-01", what:"Lesson plans — teacher can change the subject (Teacher view → Lesson plans; Approval queue; Student station)", before:"Every student had the same single fixed lesson — counting to 10 and single-digit addition — and the teacher could not change the subject, topic, or any step wording. Hints and activities could be adapted, but the lesson itself could not.", after:"Teacher view now has a Lesson plans section with a library of elementary subjects written for autistic learners — Maths (Counting & Adding; Shapes, Colours & Patterns), English (Letters & Sounds; Words & Sentences), Science (Animals & Habitats), Feelings & Friends social stories, and My Day routines & life skills. Every plan is 3 short steps with a picture per step, calm predictable wording and choice answers. The teacher picks a student and a subject, previews the steps, and drafts the plan into the approval queue, where each step's question is editable (same gate as hints). Only on approval does that student's station switch to the new subject — each student can be on a different subject — with a per-profile support note and the sensory rule applied (quiet substitutes for loud-sensitive learners). Found in testing by Annette: the teacher needed to be able to change lesson subjects for elementary autistic children."},
+ {date:"2026-12-01", what:"Answer feedback — praise, encouragement & 3-try check-in alerts (Student station; Teacher view → Feedback wording; Teacher Monitor)", before:"When a student sent an answer it simply appeared in the teacher's answers inbox — the student saw no response at all: no praise for a right answer, no encouragement for a wrong one, and however many times a student struggled on one step, nothing told the teacher to check in.", after:"Every answer now gets instant feedback on the student station: praise for a right answer, gentle encouragement for a not-yet answer (calm try-again wording, never failure language, never a score), personalised from the student's profile and passed through the same per-student sensory guard as hints, so loud-sensitive learners get quiet praise with no clapping or cheering imagery. Because feedback must be instant it cannot wait in the approval queue, so the gate works by pre-approval: the wording lives in a new Feedback wording bank in Teacher view — the teacher reads and edits every praise, encouragement, check-in and acknowledgement message, and only wording they save there is ever shown to students, with a per-student preview showing exactly what each learner would see. Wrong tries are counted per student on the current step; on the 3rd wrong try in a row (a proposed threshold, like the proposed 90s / 180s inactivity times) a separate, clearly labelled Check-in alert appears in the Teacher Monitor — distinct from help requests and inactivity alerts — which the teacher marks resolved after checking in. The student side stays calm: gentle wording that their teacher will check in, with the hint and break options offered instead of an answer loop. Requested by Annette while starting Milestone 5."}
+] };
+function initStudentState(s){ state.sent[s.id]=[]; state.approved[s.id]=[]; state.lastActive[s.id]=Date.now(); state.paused[s.id]=false; state.step[s.id]=0; state.answerMode[s.id]="options"; state.warned[s.id]=false; state.alerted[s.id]=false; if(!state.studentLesson[s.id]) state.studentLesson[s.id]=defaultLessonPlan(); }
+STUDENTS.forEach(initStudentState);
+var currentStudent = "maya";
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function initials(n){return n.split(" ").map(function(w){return w[0];}).join("").slice(0,2).toUpperCase();}
+function avatarHTML(s){ return '<span class="avatar" style="background:'+(s.avatarColor||s.color)+'">'+(s.icon?esc(s.icon):initials(s.name))+'</span>'; }
+
+/* ---------- On-device adaptation (profile-driven, trigger-aware) ----------
+   RULE: Sensory limits outrank learning style, checked per student.
+   Before any style element is chosen, the student's own avoid / notes are
+   checked. If that profile lists a loud-sound sensitivity (loud noises,
+   loud clapping, sudden loud sounds, noisy rooms, buzzers, shouting/cheers
+   or a related trigger), the draft must NOT use clapping, buzzers or other
+   loud-sound elements — even when the student learns best through music
+   and rhythm. A quiet equivalent is substituted instead: soft finger taps,
+   a visual beat / counting line, or silent movement. Students without
+   that sensitivity may still receive clapping / rhythm elements when
+   those fit their profile. The same guard runs as a safety net over the
+   finished text so no loud element slips back in. */
+function sensoryProfile(s){
+  var profileText = (((s.avoid||[]).join(" ")) + " " + (s.notes||"")).toLowerCase();
+  var loud = /loud|clap|buzzer|noise|noisy|shout|cheer|bang/.test(profileText);
+  var light = /flash|bright flashing|flashing light/.test(profileText);
+  return { loud:loud, light:light };
+}
+function isLoudSensitive(s){ return sensoryProfile(s).loud; }
+function applySensoryGuard(text, s){
+  var sens = sensoryProfile(s);
+  var out = String(text);
+  if(sens.loud){
+    out = out.replace(/clap-free\s*/gi, "quiet ");
+    out = out.replace(/\bclapping\b/gi, "soft finger tapping");
+    out = out.replace(/\bclaps\b/gi, "soft taps");
+    out = out.replace(/\bclap\b/gi, "soft tap");
+    out = out.replace(/\bbuzzers\b/gi, "visual cues");
+    out = out.replace(/\bbuzzer\b/gi, "visual cue");
+    out = out.replace(/\bloud sounds?\b/gi, "quiet sounds");
+    out = out.replace(/\bloud noises?\b/gi, "quiet sounds");
+    out = out.replace(/\bloud\b/gi, "quiet");
+    out = out.replace(/\bcheering\b/gi, "quiet praise");
+    out = out.replace(/\bcheers\b/gi, "quiet words of praise");
+    out = out.replace(/\bcheer\b/gi, "quiet word of praise");
+    out = out.replace(/\bshouting\b/gi, "quiet talking");
+    out = out.replace(/\bshout\b/gi, "quiet word");
+  }
+  if(sens.light){
+    out = out.replace(/\bflashing\b/gi, "steady");
+    out = out.replace(/\bflash\b/gi, "steady glow");
+  }
+  return out;
+}
+function sensoryNoteFor(s, kindLabel){
+  var sens = sensoryProfile(s);
+  if(!sens.loud) return "";
+  return "Sensory rule applied for " + s.name + ": this student's profile lists a loud-sound sensitivity, so clapping, buzzers and other loud-sound elements were removed — even though their learning style may favour music/rhythm — and a quiet substitute was used instead (soft finger taps, a visual beat / counting line, silent movement). Sensory limits outrank learning style. Please keep any edits quiet for this student too.";
+}
+function makeHint(s, step){
+  var sens = sensoryProfile(s);
+  var base = step.skill==="counting" ? "Count each picture slowly, touching or pointing to one at a time, and say or tap the last number — that is how many there are."
+                                     : "Start with the bigger group, then count on: keep the first number in your head and count up by the second number, one object at a time.";
+  var style = "";
+  if(/Music/.test(s.learn)){
+    if(sens.loud) style = " Use a quiet beat you can see and feel: tap two fingers very softly on your desk, or follow the dots on a counting line, and count one number for each soft tap. Silent and calm — no sound needed.";
+    else style = " Put it to a steady beat: clap softly or tap the desk and count on the beat — one number per clap or tap.";
+  }
+  else if(/pictures/i.test(s.learn)) style = " Use the pictures on the card: point to each one as you count so your eyes and finger move together.";
+  else if(/Moving/.test(s.learn)) style = " Use real objects — blocks or counters — and move one into a pile for each number you count.";
+  else if(/routines/i.test(s.learn)) style = " Follow the same three steps every time: 1) Read it. 2) Count the first group. 3) Count on. First this, then that.";
+  else if(/Reading/.test(s.learn)) style = " Read the question out loud or in your head first, then underline the two numbers before you start.";
+  var comm = /AAC/.test(s.comm) ? " You can answer on your AAC board or by pointing — no need to speak." : (/typing/i.test(s.comm) ? " You can type your answer in the answer box below." : "");
+  /* Do not echo trigger words into the student-facing text itself — the
+     teacher-facing sensory note in the queue explains the check instead. */
+  var avoidNote = sens.loud ? " This version was made quiet and calm for you, with soft taps and a visual beat."
+                             : (s.avoid && s.avoid.length ? " Kept calm on purpose for your profile." : "");
+  var text = applySensoryGuard(base + style + comm + avoidNote, s);
+  return { text: text, kind:"Hint", sensoryApplied: sens.loud, sensoryNote: sensoryNoteFor(s, "Hint") };
+}
+function makeActivity(s, step){
+  var sens = sensoryProfile(s);
+  var act = "";
+  if(/Music/.test(s.learn)){
+    if(sens.loud) act = "Quiet rhythm version: tap two fingers very softly on the desk — or follow a visual beat on a counting line — and count each soft tap. Silent movement only. " + step.q;
+    else act = "Rhythm version: clap on the beat and count each clap as you go. " + step.q;
+  }
+  else if(/pictures/i.test(s.learn)) act = "Picture version: draw each object in the problem first, cross them off as you count, then answer. " + step.q;
+  else if(/Moving/.test(s.learn)) act = "Hands-on version: build the problem with blocks — one pile for each number — push them together and count the whole pile. " + step.q;
+  else if(/routines/i.test(s.learn)) act = "Routine version — First: read. Then: count group one. Last: count on and answer. " + step.q;
+  else act = "Word version: write the number sentence first (for example 3 + 2 = __), then solve it. " + step.q;
+  act += " Favourite-topic twist: picture it with " + s.likesKey + ".";
+  if(sens.loud) act += " Kept quiet and calm for your profile, with soft taps and a visual beat.";
+  act = applySensoryGuard(act, s);
+  return { text: act, kind:"Adapted activity", sensoryApplied: sens.loud, sensoryNote: sensoryNoteFor(s, "Adapted activity") };
+}
+
+/* ---------- Teacher: profile cards ---------- */
+function renderCards(){
+  var cl = $("classLine"); if(cl) cl.textContent = STUDENTS.length + " fictional elementary learners · Each student can be on a different subject — change it in Lesson plans above";
+  if(typeof renderLessonPlanner==="function") renderLessonPlanner();
+  if(typeof renderFeedbackPreviewOptions==="function") renderFeedbackPreviewOptions();
+  $("studentCards").innerHTML = STUDENTS.map(function(s){
+    return '<article class="card"><div class="row">'+avatarHTML(s)+
+    '<div><h3 style="margin:0">'+esc(s.name)+(s.pronouns?' <span class="muted small">('+esc(s.pronouns)+')</span>':'')+'</h3><span class="pill ok">Grade 3 · Active station</span></div></div>'+
+    '<dl class="kv" style="margin-top:.7rem"><dt>Lesson now</dt><dd><strong>'+esc(getStudentLesson(s.id).subject)+'</strong></dd><dt>Communicates</dt><dd>'+esc(s.comm)+'</dd><dt>Learns best</dt><dd>'+esc(s.learn)+'</dd>'+
+    '<dt>Loves</dt><dd>'+esc(s.likes)+'</dd><dt>Breaks</dt><dd>'+esc(s.breaks)+'</dd><dt>Notes</dt><dd>'+esc(s.notes)+'</dd></dl>'+
+    '<div style="margin-top:.5rem"><span class="tag comm">'+esc(s.learn)+'</span>'+ s.avoid.map(function(a){return '<span class="tag avoid">Avoid: '+esc(a)+'</span>';}).join("") +'</div>'+
+    '<p style="margin:.7rem 0 0"><button class="btn small" data-open-student="'+s.id+'">Open station</button> '+
+    '<button class="btn small" data-papa="'+s.id+'">Ask Papa AI for a hint</button></p></article>';
+  }).join("");
+}
+
+/* ---------- Lesson planner (Teacher view) ---------- */
+function renderLessonPlanner(){
+  var stuSel = $("lpStudent"), subSel = $("lpSubject"), prev = $("lpPreview"), cur = $("lpCurrent");
+  if(!stuSel || !subSel || !prev) return;
+  var prevStudent = stuSel.value || currentStudent;
+  var prevSubject = subSel.value || "count-add";
+  stuSel.innerHTML = STUDENTS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>';}).join("");
+  if(STUDENTS.some(function(s){return s.id===prevStudent;})) stuSel.value = prevStudent;
+  subSel.innerHTML = LESSON_LIBRARY.map(function(e){return '<option value="'+e.id+'">'+esc(e.subject)+' — '+esc(e.topic)+'</option>';}).join("");
+  if(LESSON_LIBRARY.some(function(e){return e.id===prevSubject;})) subSel.value = prevSubject;
+  var s = STUDENTS.filter(function(x){return x.id===stuSel.value;})[0]; if(!s) return;
+  var entry = libraryEntry(subSel.value);
+  var plan = getStudentLesson(s.id);
+  if(cur) cur.innerHTML = "<strong>"+esc(s.name)+"</strong> is working on now: <strong>"+esc(plan.subject)+"</strong> — "+esc(plan.topic)+". Pick a different subject above to change it (it only changes after you approve the draft in the queue).";
+  prev.innerHTML = '<div class="notice" style="margin-top:.4rem"><strong>'+esc(entry.subject)+'</strong> <span class="muted">· '+esc(entry.topic)+' · For '+esc(s.name)+': '+esc(lessonSupportNote(s) || "Standard visual supports, one step at a time.")+'</span>'+
+    entry.steps.map(function(st,i){ return '<div class="small" style="margin:.55rem 0;padding:.55rem .65rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)"><strong>'+esc(st.title)+'</strong> <span aria-hidden="true">'+st.visual+'</span><br>'+esc(st.q)+'<br><span class="muted">Choices: '+st.options.map(esc).join(" · ")+' · Answer: '+esc(st.answer)+'</span></div>'; }).join("")+
+    '<p class="small muted" style="margin:.2rem 0 0">You can edit every step\'s wording after drafting — in the approval queue, before anything reaches '+esc(s.name)+'.</p></div>';
+  var draftBtn = $("lpDraft");
+  if(draftBtn) draftBtn.textContent = "Draft " + entry.subject + " for " + s.name + " — send to approval queue";
+}
+
+/* ---------- Feedback wording bank (Teacher view) ---------- */
+function renderFeedbackBank(){
+  var pWrap = $("fbPraise"), eWrap = $("fbEncourage");
+  if(!pWrap || !eWrap) return;
+  var bank = state.feedbackBank;
+  pWrap.innerHTML = bank.praise.map(function(m,i){
+    return '<label class="small" style="margin:.35rem 0 .15rem">Praise '+(i+1)+'<textarea data-fb-praise rows="2">'+esc(m)+'</textarea></label>';
+  }).join("");
+  eWrap.innerHTML = bank.encourage.map(function(m,i){
+    return '<label class="small" style="margin:.35rem 0 .15rem">Encouragement '+(i+1)+'<textarea data-fb-encourage rows="2">'+esc(m)+'</textarea></label>';
+  }).join("");
+  if($("fbCheckin")) $("fbCheckin").value = bank.checkIn;
+  if($("fbAck")) $("fbAck").value = bank.ack;
+  var sel = $("fbPreviewStudent");
+  if(sel){
+    var prev = sel.value || currentStudent;
+    sel.innerHTML = STUDENTS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>';}).join("");
+    if(STUDENTS.some(function(s){return s.id===prev;})) sel.value = prev;
+  }
+  renderFeedbackPreview();
+}
+function renderFeedbackPreviewOptions(){
+  var sel = $("fbPreviewStudent"); if(!sel) return;
+  var prev = sel.value || currentStudent;
+  sel.innerHTML = STUDENTS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>';}).join("");
+  if(STUDENTS.some(function(s){return s.id===prev;})) sel.value = prev;
+  renderFeedbackPreview();
+}
+function renderFeedbackPreview(){
+  var sel = $("fbPreviewStudent"), box = $("fbPreview");
+  if(!sel || !box) return;
+  var s = STUDENTS.filter(function(x){return x.id===sel.value;})[0];
+  if(!s) { box.innerHTML = ""; return; }
+  var bank = state.feedbackBank;
+  var praiseRaw = feedbackTextFor(s, bank.praise[0] || "");
+  var praiseShown = praiseRaw;
+  var encShown = feedbackTextFor(s, bank.encourage[0] || "");
+  var checkShown = feedbackTextFor(s, bank.checkIn || "");
+  var guardNote = isLoudSensitive(s)
+    ? '<br><span class="pill alert">Sensory rule applied</span> <span class="muted">'+esc(s.name)+' avoids loud sounds, so clapping / cheering words are swapped for quiet praise in everything below.</span>'
+    : '<br><span class="muted">No loud-sound sensitivity on '+esc(s.name)+'\'s profile, so the saved wording is shown as written.</span>';
+  box.innerHTML = '<div class="notice good" style="margin:.3rem 0"><strong>⭐ Praise:</strong> '+esc(praiseShown)+'</div>'+
+    '<div class="notice calm" style="margin:.3rem 0"><strong>💛 Encouragement:</strong> '+esc(encShown)+'</div>'+
+    '<div class="notice" style="margin:.3rem 0"><strong>🤝 After 3 wrong tries:</strong> '+esc(checkShown)+'</div>'+guardNote;
+}
+
+/* ---------- Approval queue ---------- */
+function renderQueue(){
+  $("queueCount").textContent = state.queue.length + " waiting";
+  if(!state.queue.length){ $("queueList").innerHTML = '<p class="muted small">Nothing waiting. Ask for an adaptation from a Student station to see the gate work.</p>'; return; }
+  $("queueList").innerHTML = state.queue.map(function(q,i){
+    var isAvatar = q.type==="avatar";
+    var head = '<div class="row between"><strong>'+esc(q.kind)+' for '+esc(q.studentName)+'</strong><span class="pill pending">Needs approval</span></div>';
+    var body = "";
+    if(isAvatar){
+      body = '<p class="small" style="margin:.4rem 0">'+esc(q.text)+'</p>'+
+      '<p class="row small" style="margin:.2rem 0">If approved: <span class="avatar" style="background:'+q.newColor+';width:34px;height:34px;font-size:.9rem">'+(q.newIcon?esc(q.newIcon):initials(q.newName||q.studentName))+'</span> <strong>'+esc(q.newName||q.studentName)+'</strong> <span class="muted">— not live yet; the current profile stays unchanged until you approve.</span></p>';
+    } else if(q.type==="lesson"){
+      body = (q.sensoryNote ? '<p class="small" style="margin:.5rem 0;padding:.55rem .65rem;border:1px solid var(--amber);background:var(--amber-bg);border-radius:10px"><span class="pill alert">Sensory rule applied</span> '+esc(q.sensoryNote)+'</p>' : '')+
+      '<p class="small" style="margin:.4rem 0"><strong>Subject:</strong> '+esc(q.subject)+' · <strong>Topic:</strong> '+esc(q.topic)+'<br><span class="muted">Support for '+esc(q.studentName)+': '+esc(q.support || "Standard visual supports, one step at a time.")+'</span></p>'+
+      '<p class="small muted" style="margin:.3rem 0">Edit each step below — '+esc(q.studentName)+' will see exactly these words, and their station will switch to this subject, only after you approve.</p>'+
+      q.steps.map(function(st,si){
+        return '<div style="margin:.6rem 0"><label for="qlesson-'+i+'-'+si+'" style="margin:.2rem 0 .25rem">'+esc(st.title)+' <span aria-hidden="true">'+st.visual+'</span></label>'+
+        '<textarea id="qlesson-'+i+'-'+si+'" data-lesson-queue="'+i+'" data-lesson-step="'+si+'" rows="2">'+esc(st.q)+'</textarea>'+
+        '<p class="small muted" style="margin:.25rem 0">Choices: '+st.options.map(esc).join(" · ")+' · Answer: '+esc(st.answer)+'</p></div>';
+      }).join("")+
+      '<p class="small hidden" data-lesson-error="'+i+'" role="alert" style="color:var(--coral);margin:.2rem 0">Please keep some wording in every step — an empty step can\'t be sent. Add text or reject the draft.</p>';
+    } else {
+      body = (q.sensoryNote ? '<p class="small" style="margin:.5rem 0;padding:.55rem .65rem;border:1px solid var(--amber);background:var(--amber-bg);border-radius:10px"><span class="pill alert">Sensory rule applied</span> '+esc(q.sensoryNote)+'</p>' : '')+
+      '<label for="qedit-'+i+'" style="margin:.55rem 0 .25rem">Edit this '+esc(q.kind.toLowerCase())+' before you approve it</label>'+
+      '<textarea id="qedit-'+i+'" data-edit-queue="'+i+'" rows="4" aria-describedby="qedit-help-'+i+'">'+esc(q.text)+'</textarea>'+
+      '<p class="small muted" id="qedit-help-'+i+'" style="margin:.35rem 0 .2rem">The student sees exactly the text above — and only after you approve. <span data-edited-status="'+i+'">'+(q.edited?' <span class="pill ok">Edited by you</span>':'')+'</span></p>'+
+      (q.edited && q.originalText ? '<details class="small" style="margin:.2rem 0 .4rem"><summary style="cursor:pointer">See the original AI draft</summary><p class="muted" style="margin:.3rem 0">'+esc(q.originalText)+'</p><p style="margin:.2rem 0"><button class="btn small" type="button" data-restore="'+i+'">Restore original draft</button></p></details>' : '')+
+      '<p class="small hidden" data-edit-error="'+i+'" role="alert" style="color:var(--coral);margin:.2rem 0">Please write something in the box — an empty hint can\'t be sent. Add text or reject the draft.</p>';
+    }
+    var approveLabel = isAvatar ? 'Approve &amp; send' : (q.type==="lesson" ? 'Approve &amp; set this lesson for '+esc(q.studentName) : 'Approve &amp; send edited version');
+    return '<div class="queue-item">'+head+body+
+    '<div class="row" style="margin-top:.5rem"><button class="btn primary small" data-approve="'+i+'">'+approveLabel+'</button><button class="btn small" data-reject="'+i+'">Reject</button></div></div>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-edit-queue]"), function(ta){
+    ta.addEventListener("input", function(){
+      var idx = parseInt(ta.getAttribute("data-edit-queue"),10);
+      var item = state.queue[idx];
+      if(!item) return;
+      item.text = ta.value;
+      item.edited = item.originalText ? (ta.value.trim() !== item.originalText.trim()) : false;
+      var status = document.querySelector('[data-edited-status="'+idx+'"]');
+      if(status) status.innerHTML = item.edited ? ' <span class="pill ok">Edited by you</span>' : '';
+      var err = document.querySelector('[data-edit-error="'+idx+'"]');
+      if(err && ta.value.trim()) err.classList.add("hidden");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-lesson-queue]"), function(ta){
+    ta.addEventListener("input", function(){
+      var idx = parseInt(ta.getAttribute("data-lesson-queue"),10);
+      var si = parseInt(ta.getAttribute("data-lesson-step"),10);
+      var item = state.queue[idx];
+      if(!item || !item.steps || !item.steps[si]) return;
+      item.steps[si].q = ta.value;
+      var err = document.querySelector('[data-lesson-error="'+idx+'"]');
+      if(err && item.steps.every(function(st){return st.q.trim();})) err.classList.add("hidden");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-restore]"), function(b){
+    b.addEventListener("click", function(){
+      var idx = parseInt(b.getAttribute("data-restore"),10);
+      var item = state.queue[idx];
+      if(item && item.originalText){ item.text = item.originalText; item.edited = false; renderQueue(); }
+    });
+  });
+}
+function pushQueue(item){ if(item.type!=="avatar" && item.type!=="lesson"){ if(!item.originalText) item.originalText = item.text; if(item.edited===undefined) item.edited = false; } state.queue.push(item); renderQueue(); }
+
+/* ---------- Monitor ---------- */
+function renderCheckIns(){
+  var box = $("checkinList"); if(!box) return;
+  var waiting = state.checkIns.filter(function(c){return !c.resolved;}).length;
+  var cc = $("checkinCount"); if(cc) cc.textContent = waiting + " waiting";
+  if(!state.checkIns.length){ box.innerHTML = '<p class="muted small">No check-in alerts yet.</p>'; return; }
+  box.innerHTML = state.checkIns.slice().reverse().map(function(c){
+    var idx = state.checkIns.indexOf(c);
+    if(c.resolved) return '<div class="row between" style="padding:.3rem 0;border-bottom:1px solid var(--line)"><span class="small"><strong>'+esc(c.studentName)+'</strong> · '+esc(c.stepTitle)+' <span class="muted">('+esc(c.when)+')</span></span><span class="pill ok">Checked in ✓</span></div>';
+    return '<div class="inbox-item" style="border-color:var(--amber);background:var(--amber-bg)"><div class="row between"><strong>💛 Check in: '+esc(c.studentName)+' has tried 3 times on this step</strong><span class="pill alert">Needs check-in</span></div>'+
+    '<p class="small" style="margin:.35rem 0">'+esc(c.subject ? c.subject+" · " : "")+esc(c.stepTitle)+' · 3rd wrong try at '+esc(c.when)+'. '+esc(c.studentName)+' has been told, in calm wording, that you will check in — and offered a hint or a break.</p>'+
+    '<button class="btn primary small" data-checkin-resolve="'+idx+'" type="button">I checked in — mark resolved</button></div>';
+  }).join("");
+}
+function renderMonitor(){
+  var now = Date.now();
+  $("monitorList").innerHTML = STUDENTS.map(function(s){
+    var secs = Math.floor((now - state.lastActive[s.id])/1000);
+    var status, cls;
+    if(state.paused[s.id]){ status = "⏸ Paused / on a break — no alert"; cls="ok"; }
+    else if(state.alerted[s.id]){ status = "🔔 ALERT: quiet for "+secs+"s (over 180s) — please check in"; cls="alert"; }
+    else if(state.warned[s.id]){ status = "⚠️ Warning: quiet for "+secs+"s (over 90s)"; cls="idle"; }
+    else { status = "Active · last activity "+secs+"s ago"; cls="ok"; }
+    return '<div class="row between" style="padding:.35rem 0;border-bottom:1px solid var(--line)"><span><strong>'+esc(s.name)+'</strong></span><span class="pill '+cls+'">'+status+'</span></div>';
+  }).join("");
+}
+/* inactivity engine: 90s warning, 180s alert, paused never alerts */
+setInterval(function(){
+  var now = Date.now(), changed=false;
+  STUDENTS.forEach(function(s){
+    if(state.paused[s.id]) return;
+    var secs = (now - state.lastActive[s.id])/1000;
+    if(secs>=180 && !state.alerted[s.id]){ state.alerted[s.id]=true; changed=true; }
+    else if(secs>=90 && !state.warned[s.id]){ state.warned[s.id]=true; changed=true; }
+  });
+  renderMonitor();
+  if(changed) renderStation();
+}, 1000);
+["pointerdown","keydown","touchstart"].forEach(function(ev){
+  document.addEventListener(ev, function(){ touch(currentStudent); }, {passive:true});
+});
+function touch(id){ state.lastActive[id]=Date.now(); if(state.warned[id]||state.alerted[id]){ state.warned[id]=false; state.alerted[id]=false; renderStation(); } renderMonitor(); }
+
+/* ---------- Intake & inbox ---------- */
+function renderIntake(){
+  $("intakeCount").textContent = state.intake.filter(function(x){return x.status==="pending";}).length + " pending";
+  if(!state.intake.length){ $("intakeList").innerHTML = '<p class="muted small">No submissions yet.</p>'; return; }
+  $("intakeList").innerHTML = state.intake.map(function(x,i){
+    var f = x.fields || {};
+    var body = x.type==="essay"
+      ? '<p class="small" style="margin:.4rem 0"><strong>Parent\'s original words:</strong> “'+esc(x.essay)+'”</p><p class="small" style="margin:.3rem 0"><strong>Extracted:</strong> '+esc(x.extracted)+'</p>'
+      : '<p class="small" style="margin:.4rem 0">'+esc(x.extracted)+'</p>';
+    var edit = "";
+    if(x.status==="pending"){
+      edit = '<div class="small"><label>First name<input data-f="name" value="'+esc(x.name)+'"></label>'+
+      '<label>Communicates<input data-f="comm" value="'+esc(f.comm||"")+'"></label>'+
+      '<label>Learns best<input data-f="learn" value="'+esc(f.learn||"")+'"></label>'+
+      '<label>Interests<input data-f="likes" value="'+esc(f.likes||"")+'"></label>'+
+      '<label>Things to avoid (separate with commas)<input data-f="avoid" value="'+esc(f.avoid||"")+'"></label>'+
+      '<label>Breaks<input data-f="breaks" value="'+esc(f.breaks||"")+'"></label>'+
+      '<label>Notes<input data-f="notes" value="'+esc(f.notes||"")+'"></label>'+
+      '<p class="muted" style="margin:.3rem 0">Check and edit these fields first — approving carries them into the new profile exactly as shown.</p></div>';
+    }
+    var actions = x.status==="pending"
+      ? '<div class="row"><button class="btn primary small" data-intake-ok="'+i+'">Approve &amp; create profile</button><button class="btn small" data-intake-no="'+i+'">Hold</button></div>'
+      : '<span class="pill ok">'+esc(x.status)+'</span>' + (x.createdId ? ' <button class="btn small" data-open-student="'+x.createdId+'">Open station</button>' : '');
+    return '<div class="inbox-item" id="intake-item-'+i+'"><div class="row between"><strong>'+esc(x.name)+'</strong><span class="pill '+(x.status==="pending"?"pending":"ok")+'">'+esc(x.status)+'</span></div>'+body+edit+actions+'</div>';
+  }).join("");
+}
+/* Approving an intake creates a real, active student profile */
+function createProfileFromIntake(idx){
+  var item = state.intake[idx]; if(!item || item.status!=="pending") return;
+  var wrap = document.getElementById("intake-item-"+idx);
+  function fv(attr, fallback){ var el = wrap ? wrap.querySelector('[data-f="'+attr+'"]') : null; var v = el ? el.value.trim() : ""; return v || fallback || ""; }
+  var f = item.fields || {};
+  var name = fv("name", item.name) || "New learner";
+  var avoidText = fv("avoid", f.avoid);
+  var avoidArr = avoidText ? avoidText.split(/[,;]/).map(function(a){return a.trim();}).filter(function(a){return a;}) : [];
+  var likes = fv("likes", f.likes);
+  var palette = ["#0e7490","#a16207","#15803d","#b91c1c","#0369a1","#c2410c"];
+  var stu = { id:"s"+Date.now(), name:name, pronouns:"", color:palette[STUDENTS.length % palette.length],
+    comm: fv("comm", f.comm) || "Not yet noted", learn: fv("learn", f.learn) || "Not yet noted",
+    likes: likes || "Not yet noted", likesKey: (likes || "their favourite things").toLowerCase(),
+    avoid: avoidArr, breaks: fv("breaks", f.breaks) || "Not yet noted", notes: fv("notes", f.notes) };
+  STUDENTS.push(stu); initStudentState(stu);
+  item.status = "Approved — active profile created ✓"; item.createdId = stu.id;
+  renderCards(); renderPicker(); renderMonitor(); renderIntake();
+}
+function renderInbox(){
+  var fresh = state.inbox.filter(function(x){return !x.seen;}).length;
+  $("inboxCount").textContent = fresh + " new";
+  if(!state.inbox.length){ $("inboxList").innerHTML = '<p class="muted small">No answers yet.</p>'; return; }
+  $("inboxList").innerHTML = state.inbox.slice().reverse().map(function(x){
+    var idx = state.inbox.indexOf(x);
+    return '<div class="inbox-item"><div class="row between"><strong>'+esc(x.studentName)+'</strong><span class="pill '+(x.seen?"ok":"pending")+'">'+(x.seen?"Seen":"New")+'</span></div>'+
+    '<p class="small" style="margin:.35rem 0">Step: '+esc(x.stepTitle)+' · Answered by: '+esc(x.mode)+'<br><strong>Answer:</strong> '+esc(x.answer)+(x.result==='right'?' <span class="pill ok">✓ Right — praise shown</span>':x.result==='notyet'?' <span class="pill pending">Not yet — encouragement shown</span>':' <span class="pill pending">For you to check</span>')+'</p>'+
+    (x.seen?"":'<button class="btn small" data-seen="'+idx+'">Mark seen</button>')+'</div>';
+  }).join("");
+}
+
+/* ---------- Student station ---------- */
+function avatarPanel(s){
+  var colors = ["#0f766e","#b45309","#1d6fb8","#be185d","#4d7c0f","#7c2d12","#0369a1","#a16207"];
+  var icons = ["","⭐","🦊","🐢","🌈","🚀","🐬","🦉","🍓","⚽","🎵","🐼","🦋"];
+  return '<div class="lesson-step"><h3 style="margin:.1rem 0 .4rem">🎨 Make it yours — name &amp; avatar</h3>'+
+  '<div class="row"><span class="avatar" id="avPreview" style="background:'+(s.avatarColor||s.color)+'">'+(s.icon?esc(s.icon):initials(s.name))+'</span>'+
+  '<div style="flex:1;min-width:200px"><label for="avName" style="margin-top:0">The name you want to be called</label><input id="avName" value="'+esc(s.name)+'" autocomplete="off"></div></div>'+
+  '<p class="small muted" style="margin:.6rem 0 .2rem">Pick a colour:</p><div class="row">'+ colors.map(function(c){return '<button type="button" class="optbtn" data-acolor="'+c+'" aria-label="Avatar colour" style="background:'+c+';min-width:44px;padding:.55rem">&nbsp;</button>';}).join("") +'</div>'+
+  '<p class="small muted" style="margin:.6rem 0 .2rem">Pick a picture — or Aa for your initials:</p><div class="row">'+ icons.map(function(ic){return '<button type="button" class="optbtn" data-aicon="'+ic+'" style="font-size:1rem;min-width:48px;padding:.5rem .6rem">'+(ic||"Aa")+'</button>';}).join("") +'</div>'+
+  '<p style="margin:.7rem 0 0"><button class="btn" id="avSubmit" type="button">Ask my teacher to approve my new look</button></p>'+
+  '<p class="small muted" id="avStatus" role="status">Your teacher checks every change first — your name and avatar only change if they approve. Until then, your profile stays exactly as it is.</p></div>';
+}
+function renderStation(){
+  var s = STUDENTS.filter(function(x){return x.id===currentStudent;})[0];
+  if(!s) return;
+  var plan = getStudentLesson(s.id);
+  if(state.step[s.id] >= plan.steps.length) state.step[s.id] = 0;
+  var step = plan.steps[state.step[s.id]];
+  var secsQuiet = Math.floor((Date.now()-state.lastActive[s.id])/1000);
+  var banner = "";
+  if(state.paused[s.id]) banner = '<div class="notice" role="status">⏸ <strong>Paused.</strong> Take your time — no timer is running and your teacher will not get an alert.</div>';
+  else if(state.alerted[s.id]) banner = '<div class="notice rose" role="alert">🔔 It has been quiet for a while ('+secsQuiet+' seconds). Your teacher has been let know so they can check in. Tap anything when you are ready.</div>';
+  else if(state.warned[s.id]) banner = '<div class="notice amber" role="alert">👋 Still there, '+esc(s.name)+'? It has been quiet for '+secsQuiet+' seconds. Tap, type, or move to keep going — or take a proper break with the Pause button.</div>';
+  var approved = state.approved[s.id].map(function(a){
+    return '<div class="notice" style="margin:.5rem 0"><strong>From your teacher ✓</strong> — '+esc(a.kind)+(a.edited?' <span class="pill ok">Edited by your teacher</span>':'')+': '+esc(a.text)+'</div>';
+  }).join("");
+  var sent = state.sent[s.id].length ? '<h3>Answers you sent</h3>'+state.sent[s.id].map(function(a){return '<p class="small" style="margin:.25rem 0">• '+esc(a.stepTitle)+' — <strong>'+esc(a.answer)+'</strong> <span class="muted">(by '+esc(a.mode)+')</span>'+(a.result==='right'?' <span class="pill ok">✓ Right</span>':a.result==='notyet'?' <span class="pill pending">Not yet — keep trying</span>':'')+'</p>';}).join("") : "";
+  /* Instant feedback from the teacher-approved wording bank — only shown
+     for the step it belongs to, and only in the saved (approved) wording. */
+  var fbHtml = "";
+  var fb = state.lastFeedback[s.id];
+  var fbKey = plan.subjectId + ":" + state.step[s.id];
+  if(fb && fb.stepKey===fbKey){
+    var fbCls = fb.result==="right" ? "good" : "calm";
+    var fbIcon = fb.result==="right" ? "⭐" : fb.result==="notyet" ? "💛" : "👀";
+    fbHtml = '<div class="notice '+fbCls+'" role="status" style="margin:.7rem 0"><strong>'+fbIcon+' '+esc(fb.text)+'</strong>'+(fb.result==="notyet"?'<br><span class="small">You can try again, ask for a hint, or take a break.</span>':'')+'</div>';
+    if(fb.checkIn){
+      fbHtml += '<div class="notice" role="status" style="margin:.7rem 0">🤝 <strong>Your teacher will check in with you.</strong> <span class="small">While you wait, you can ask your helper for a hint or take a break.</span><p class="row" style="margin:.5rem 0 0"><button class="btn small" id="fbHint" type="button">💡 Ask my helper for a hint</button><button class="btn small warn" id="fbBreak" type="button">⏸ Take a break</button></p></div>';
+    }
+  }
+  var modes = [["options","👆 Lesson choices"],["tap","👉 Tap / point"],["type","⌨️ Say it / type it"],["aac","🔲 AAC board"],["draw","✏️ Draw it"],["objects","🧮 Show with objects"]];
+  $("station").innerHTML =
+   '<div class="card"><div class="row between"><div class="row">'+avatarHTML(s)+'<div><h3 style="margin:0">'+esc(s.name)+'\'s station</h3><span class="muted small">Learns best: '+esc(s.learn)+' · '+esc(s.comm)+'</span></div></div>'+
+   '<div class="row"><button class="btn warn" id="pauseBtn" type="button">'+(state.paused[s.id]?"▶ I'm back":"⏸ Pause / take a break")+'</button></div></div>'+
+   '<div style="margin-top:.6rem">'+banner+'</div>'+ approved + avatarPanel(s) +
+   '<div class="lesson-step active"><p class="muted small" style="margin:0"><strong>'+esc(plan.subject)+'</strong> · '+esc(step.title)+' of '+plan.steps.length+(plan.support?' · '+esc(plan.support):'')+'</p>'+
+   '<p class="bigq">'+esc(step.q)+'</p><p class="objects" aria-hidden="true">'+step.visual+'</p>'+
+   '<div class="row" role="group" aria-label="Adapt this lesson">'+
+   '<button class="btn" id="askHint" type="button">💡 Ask my helper for a hint</button>'+
+   '<button class="btn" id="askActivity" type="button">🎨 Make it my way</button></div>'+
+   '<p class="small muted" id="askStatus" role="status"></p></div>'+ fbHtml +
+   '<h3>Answer box — choose how you answer</h3><div class="row" role="group" aria-label="Answer modes">'+
+   modes.map(function(m){return '<button class="modebtn" data-mode="'+m[0]+'" aria-pressed="'+(state.answerMode[s.id]===m[0])+'">'+m[1]+'</button>';}).join("")+'</div>'+
+   '<div id="answerArea" style="margin-top:.8rem"></div>'+ sent +'</div>';
+  renderAnswerArea(s, step);
+  $("pauseBtn").addEventListener("click", function(){
+    state.paused[s.id] = !state.paused[s.id];
+    if(!state.paused[s.id]){ state.lastActive[s.id]=Date.now(); state.warned[s.id]=false; state.alerted[s.id]=false; }
+    renderStation(); renderMonitor();
+  });
+  $("askHint").addEventListener("click", function(){
+    var h = makeHint(s, step); h.studentId=s.id; h.studentName=s.name;
+    pushQueue(h); $("askStatus").textContent = "Sent to your teacher — your hint will appear here once they approve it. ✓";
+  });
+  $("askActivity").addEventListener("click", function(){
+    var a = makeActivity(s, step); a.studentId=s.id; a.studentName=s.name;
+    pushQueue(a); $("askStatus").textContent = "Your teacher is checking your adapted activity — it will appear here once approved. ✓";
+  });
+  var fbHintBtn = $("fbHint");
+  if(fbHintBtn) fbHintBtn.addEventListener("click", function(){
+    var h = makeHint(s, step); h.studentId=s.id; h.studentName=s.name;
+    pushQueue(h);
+    var st2 = $("askStatus"); if(st2) st2.textContent = "Sent to your teacher — your hint will appear here once they approve it. ✓";
+  });
+  var fbBreakBtn = $("fbBreak");
+  if(fbBreakBtn) fbBreakBtn.addEventListener("click", function(){
+    state.paused[s.id] = true; renderStation(); renderMonitor();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function(b){
+    b.addEventListener("click", function(){ state.answerMode[s.id]=b.getAttribute("data-mode"); touch(s.id); renderStation(); });
+  });
+  /* avatar proposal — stays a draft until the teacher approves it in the queue */
+  var draftColor = s.avatarColor||s.color, draftIcon = s.icon||"";
+  function avPaint(){ var p=$("avPreview"); if(!p) return; var nm=($("avName")&&$("avName").value.trim())||s.name; p.style.background=draftColor; p.textContent = draftIcon || initials(nm); }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-acolor]"), function(b){
+    b.addEventListener("click", function(){ draftColor=b.getAttribute("data-acolor"); avPaint(); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-aicon]"), function(b){
+    b.addEventListener("click", function(){ draftIcon=b.getAttribute("data-aicon"); avPaint(); });
+  });
+  if($("avName")) $("avName").addEventListener("input", avPaint);
+  if($("avSubmit")) $("avSubmit").addEventListener("click", function(){
+    var nn = $("avName").value.trim();
+    var item = { type:"avatar", kind:"Avatar change", studentId:s.id, studentName:s.name, newName:nn||s.name, newColor:draftColor, newIcon:draftIcon,
+      text: s.name+" would like to appear as “"+(nn||s.name)+"”"+(draftIcon?" with a "+draftIcon+" avatar":" with their initials")+" on a new colour. Their current name and avatar stay live until you approve — rejecting changes nothing." };
+    pushQueue(item);
+    $("avStatus").textContent = "Sent to your teacher ✓ — nothing changes unless they approve it.";
+  });
+}
+/* Can this answer be checked on-device? Returns true (right), false
+   (not yet), or null when only the teacher can judge it — a drawing,
+   showing with objects, an AAC communication word (Help / Break / Done /
+   More), or a number given for a word answer. Null answers get the
+   acknowledgement message and never count toward the 3-try check-in. */
+function checkAnswer(answer, step, modeKey){
+  if(modeKey==="draw" || modeKey==="objects") return null;
+  var ans = String(step.answer).trim().toLowerCase();
+  var got = String(answer).trim().toLowerCase();
+  var ansNum = ans!=="" && !isNaN(Number(ans));
+  var gotNum = got!=="" && !isNaN(Number(got));
+  if(modeKey==="tap"){
+    if(!ansNum || !gotNum) return null;
+    return Number(got)===Number(ans);
+  }
+  if(modeKey==="aac"){
+    if(["more","help","break","done"].indexOf(got)>-1) return null;
+    if(got===ans) return true;
+    if(ansNum && gotNum) return Number(got)===Number(ans);
+    return null;
+  }
+  if(got===ans) return true;
+  if(ansNum && gotNum) return Number(got)===Number(ans);
+  return false;
+}
+function renderAnswerArea(s, step){
+  var area = $("answerArea"), mode = state.answerMode[s.id];
+  function send(answer, modeLabel, modeKey){
+    var correctness = checkAnswer(answer, step, modeKey || mode);
+    var result = correctness===true ? "right" : correctness===false ? "notyet" : "shown";
+    var rec = { studentName:s.name, stepTitle:step.title, answer:answer, mode:modeLabel, seen:false, result:result };
+    state.inbox.push(rec); state.sent[s.id].push(rec);
+    var planNow = getStudentLesson(s.id);
+    var key = planNow.subjectId + ":" + state.step[s.id];
+    if(!state.streak[s.id] || state.streak[s.id].key!==key) state.streak[s.id] = { key:key, count:0 };
+    var checkInNow = false;
+    if(correctness===true){ state.streak[s.id].count = 0; state.checkInFlag[s.id] = false; }
+    else if(correctness===false){
+      state.streak[s.id].count++;
+      if(state.streak[s.id].count>=3){ checkInNow = true; state.checkInFlag[s.id] = true; state.streak[s.id].count = 0; pushCheckIn(s, step, planNow); }
+    }
+    var bank = state.feedbackBank;
+    var text;
+    if(checkInNow) text = feedbackTextFor(s, bank.checkIn);
+    else if(correctness===true) text = pickBankMessage(s, bank.praise);
+    else if(correctness===false) text = pickBankMessage(s, bank.encourage);
+    else text = feedbackTextFor(s, bank.ack);
+    state.lastFeedback[s.id] = { result:result, text:text, checkIn: !!state.checkInFlag[s.id], stepKey:key };
+    touch(s.id); renderInbox(); renderCheckIns(); renderStation();
+  }
+  if(mode==="options"){
+    area.innerHTML = '<div class="row">'+ step.options.map(function(o){return '<button class="optbtn" data-ans="'+o+'">'+o+'</button>';}).join("") +'</div>';
+    Array.prototype.forEach.call(area.querySelectorAll("[data-ans]"), function(b){ b.addEventListener("click", function(){ send(b.getAttribute("data-ans"), "lesson choices"); }); });
+  } else if(mode==="tap"){
+    area.innerHTML = '<p class="small muted">Tap a number:</p><div class="row">'+ [1,2,3,4,5,6,7,8,9,10].map(function(n){return '<button class="optbtn" data-ans="'+n+'">'+n+'</button>';}).join("") +'</div>';
+    Array.prototype.forEach.call(area.querySelectorAll("[data-ans]"), function(b){ b.addEventListener("click", function(){ send(b.getAttribute("data-ans"), "tap / point"); }); });
+  } else if(mode==="aac"){
+    var words = ["1","2","3","4","5","6","7","8","9","10","More","Help","Break","Done"];
+    area.innerHTML = '<p class="small muted">AAC board — tap a word or number to send it:</p><div class="row">'+ words.map(function(w){return '<button class="optbtn" style="font-size:1rem;min-width:56px" data-ans="'+w+'">'+w+'</button>';}).join("") +'</div>';
+    Array.prototype.forEach.call(area.querySelectorAll("[data-ans]"), function(b){ b.addEventListener("click", function(){ send(b.getAttribute("data-ans"), "AAC board"); }); });
+  } else if(mode==="draw"){
+    area.innerHTML = '<canvas id="drawpad" width="640" height="150" aria-label="Drawing pad"></canvas><p class="row" style="margin-top:.5rem"><button class="btn primary small" id="sendDraw" type="button">Send drawing</button><button class="btn small" id="clearDraw" type="button">Clear</button></p>';
+    var cv = $("drawpad"), ctx = cv.getContext("2d"), drawing=false;
+    ctx.lineWidth=4; ctx.lineCap="round"; ctx.strokeStyle="#1c2b26";
+    function pos(e){ var r=cv.getBoundingClientRect(); var t=e.touches?e.touches[0]:e; return {x:(t.clientX-r.left)*(cv.width/r.width), y:(t.clientY-r.top)*(cv.height/r.height)}; }
+    cv.addEventListener("pointerdown", function(e){ drawing=true; var p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); });
+    cv.addEventListener("pointermove", function(e){ if(!drawing) return; var p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); });
+    cv.addEventListener("pointerup", function(){ drawing=false; });
+    $("clearDraw").addEventListener("click", function(){ ctx.clearRect(0,0,cv.width,cv.height); });
+    $("sendDraw").addEventListener("click", function(){ send("(drawing sent)", "drawing"); });
+  } else if(mode==="objects"){
+    area.innerHTML = '<p class="small muted">Show your teacher with real objects (blocks, counters, crayons), then tap Done:</p><button class="btn primary" id="sendObj" type="button">✅ I showed it with objects</button>';
+    $("sendObj").addEventListener("click", function(){ send("(shown with objects)", "objects"); });
+  } else {
+    area.innerHTML = '<label for="typeAns">Type or say your answer</label><div class="row"><input id="typeAns" style="max-width:320px" autocomplete="off"><button class="btn primary" id="sendType" type="button">Send answer</button></div>';
+    $("sendType").addEventListener("click", function(){ var v=$("typeAns").value.trim(); if(v) send(v, "say / type"); });
+  }
+  var nav = document.createElement("div");
+  var planLen = getStudentLesson(s.id).steps.length;
+  nav.className="row"; nav.style.marginTop="1rem";
+  nav.innerHTML = (state.step[s.id]>0?'<button class="btn small" id="prevStep" type="button">← Previous step</button>':"") +
+                  (state.step[s.id]<planLen-1?'<button class="btn small" id="nextStep" type="button">Next step →</button>':'<span class="pill ok">🎉 Lesson finished — great work!</span>');
+  area.appendChild(nav);
+  var nx=$("nextStep"), pv=$("prevStep");
+  if(nx) nx.addEventListener("click", function(){ state.step[s.id]++; state.lastFeedback[s.id]=null; state.streak[s.id]=null; state.checkInFlag[s.id]=false; touch(s.id); renderStation(); });
+  if(pv) pv.addEventListener("click", function(){ state.step[s.id]--; state.lastFeedback[s.id]=null; state.streak[s.id]=null; state.checkInFlag[s.id]=false; touch(s.id); renderStation(); });
+}
+
+/* ---------- Parent forms ---------- */
+$("modeQ").addEventListener("click", function(){ $("qForm").classList.remove("hidden"); $("eForm").classList.add("hidden"); $("modeQ").setAttribute("aria-pressed","true"); $("modeE").setAttribute("aria-pressed","false"); });
+$("modeE").addEventListener("click", function(){ $("eForm").classList.remove("hidden"); $("qForm").classList.add("hidden"); $("modeE").setAttribute("aria-pressed","true"); $("modeQ").setAttribute("aria-pressed","false"); });
+$("qForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var summary = "Communicates: "+$("qComm").value+" · Learns best: "+$("qLearn").value+" · Loves: "+($("qLikes").value||"not said")+" · Avoid: "+($("qSensory").value||"not said")+" · Breaks: "+($("qBreaks").value||"not said")+" · Notes: "+($("qNotes").value||"none");
+  state.intake.push({ type:"questionnaire", name:$("qName").value.trim(), extracted:summary, status:"pending",
+    fields:{ comm:$("qComm").value, learn:$("qLearn").value, likes:$("qLikes").value.trim(), avoid:$("qSensory").value.trim(), breaks:$("qBreaks").value.trim(), notes:$("qNotes").value.trim() } });
+  renderIntake(); $("qDone").textContent = "Thank you — sent to the teacher as pending. Nothing becomes a profile until they approve it. Find it under Teacher → New student intake.";
+  e.target.reset();
+});
+function extractEssay(text){
+  var t = text.toLowerCase(), found = [], missing = [];
+  function has(words){ return words.some(function(w){return t.indexOf(w)>-1;}); }
+  if(has(["aac","device","tap","point","nonverbal","doesn't talk","does not talk","gesture"])) found.push("Communication: nonverbal / AAC or pointing (from your words)");
+  else if(has(["talk","speak","sentence","chat"])) found.push("Communication: verbal");
+  else missing.push("communication");
+  if(has(["music","song","rhythm","drum","sing","beat"])) found.push("Learns best: music and rhythm");
+  else if(has(["picture","draw","visual","photo"])) found.push("Learns best: pictures / visual");
+  else if(has(["move","run","active","hands-on","build","blocks"])) found.push("Learns best: moving and doing");
+  else if(has(["routine","same order","step by step","predictable"])) found.push("Learns best: step-by-step routines");
+  else if(has(["read","book","word"])) found.push("Learns best: reading words");
+  else missing.push("learning style");
+  if(has(["loud","noise","clap","shout"])) found.push("Avoid: loud sounds");
+  if(has(["bright","flash","light"])) found.push("Avoid: bright / flashing lights");
+  if(has(["crowd","busy","overwhelm"])) found.push("Watch for: busy / overwhelming settings");
+  if(!found.some(function(f){return f.indexOf("Avoid")===0||f.indexOf("Watch")===0;})) missing.push("things to avoid");
+  if(has(["headphone","quiet","calm","walk","break","corner"])) found.push("Breaks: quiet / calming strategy mentioned");
+  else missing.push("break strategies");
+  if(has(["love","like","enjoy","favourite","favorite","obsessed"])) { var m = text.match(/(?:love|likes?|enjoys?|favourite|favorite)[^.。,;]*/i); if(m) found.push("Interests: “"+m[0].trim()+"”"); }
+  else missing.push("interests");
+  return { found:found, missing:missing };
+}
+$("eForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var text = $("eText").value.trim(), name = $("eName").value.trim();
+  var ex = extractEssay(text);
+  var summary = ex.found.length ? ex.found.join(" · ") : "No profile details could be picked out automatically — the teacher will read the full essay.";
+  if(ex.missing.length) summary += " · Not covered in the essay (teacher may ask): " + ex.missing.join(", ") + ".";
+  var efields = { comm:"", learn:"", likes:"", avoid:"", breaks:"", notes:"From a parent essay — read the original words before approving." };
+  ex.found.forEach(function(line){
+    var ci = line.indexOf(":");
+    if(ci<0) return;
+    var key = line.slice(0,ci), val = line.slice(ci+1).trim();
+    if(/^Communication/.test(key)) efields.comm = val.replace(/\s*\(from your words\)\s*$/,"");
+    else if(/^Learns best/.test(key)) efields.learn = val;
+    else if(/^Avoid/.test(key)) efields.avoid = val;
+    else if(/^Breaks/.test(key)) efields.breaks = val;
+    else if(/^Interests/.test(key)) efields.likes = val.replace(/^[“"]|[”"]$/g,"");
+  });
+  state.intake.push({ type:"essay", name:name, essay:text, extracted:summary, status:"pending", fields:efields });
+  renderIntake();
+  $("eResult").innerHTML = '<div class="notice" style="margin-top:.8rem"><strong>Here is what was picked out — using only what you wrote:</strong><p class="small" style="margin:.4rem 0">'+esc(summary)+'</p><p class="small muted" style="margin:0">Your original essay goes to the teacher with it, as pending — they read your words, can edit, and approve before it becomes a profile.</p></div>';
+  e.target.reset();
+});
+
+/* ---------- Tabs, picks, delegated clicks ---------- */
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(tab){
+  tab.addEventListener("click", function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){ t.setAttribute("aria-selected","false"); });
+    tab.setAttribute("aria-selected","true");
+    ["teacher","student","parent","pi"].forEach(function(v){ $("view-"+v).classList.toggle("hidden", v!==tab.getAttribute("data-view")); });
+    if(tab.getAttribute("data-view")==="student") renderStation();
+  });
+});
+function renderPicker(){
+  var cur = currentStudent;
+  $("studentPick").innerHTML = STUDENTS.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>';}).join("");
+  if(STUDENTS.some(function(s){return s.id===cur;})) $("studentPick").value = cur;
+}
+renderPicker();
+
+/* ---------- Lesson planner events ---------- */
+if($("lpStudent")) $("lpStudent").addEventListener("change", renderLessonPlanner);
+if($("lpSubject")) $("lpSubject").addEventListener("change", renderLessonPlanner);
+if($("lpDraft")) $("lpDraft").addEventListener("click", function(){
+  var stuSel=$("lpStudent"), subSel=$("lpSubject"); if(!stuSel||!subSel) return;
+  var s=STUDENTS.filter(function(x){return x.id===stuSel.value;})[0]; if(!s) return;
+  var entry=libraryEntry(subSel.value);
+  var draft=makeLessonDraft(s, entry);
+  pushQueue(draft);
+  var st=$("lpStatus"); if(st) st.textContent = entry.subject + " for " + s.name + " is now in the approval queue below — edit any step there, then approve it to switch " + s.name + "'s station to this subject. Nothing has changed for the student yet.";
+});
+
+/* ---------- Feedback wording bank events ---------- */
+if($("fbSave")) $("fbSave").addEventListener("click", function(){
+  function gather(attr, fallback){
+    var vals = [];
+    Array.prototype.forEach.call(document.querySelectorAll("["+attr+"]"), function(ta){ var v = ta.value.trim(); if(v) vals.push(v); });
+    return vals.length ? vals : fallback;
+  }
+  state.feedbackBank = {
+    praise: gather("data-fb-praise", state.feedbackBank.praise),
+    encourage: gather("data-fb-encourage", state.feedbackBank.encourage),
+    checkIn: ($("fbCheckin").value.trim() || state.feedbackBank.checkIn),
+    ack: ($("fbAck").value.trim() || state.feedbackBank.ack)
+  };
+  renderFeedbackBank();
+  var st = $("fbStatus"); if(st) st.textContent = "Saved and approved ✓ — students will now see exactly this wording (with the sensory rule applied for each student).";
+});
+if($("fbRestore")) $("fbRestore").addEventListener("click", function(){
+  state.feedbackBank = defaultFeedbackBank();
+  renderFeedbackBank();
+  var st = $("fbStatus"); if(st) st.textContent = "Starter wording restored and approved ✓.";
+});
+if($("fbPreviewStudent")) $("fbPreviewStudent").addEventListener("change", renderFeedbackPreview);
+
+/* ---------- Roster of 20 for acceptance scenarios ---------- */
+var extrasLoaded = false;
+function renderRoster(){
+  var b = $("loadExtras"); if(!b) return;
+  b.textContent = extrasLoaded ? "Remove the 15 extra test profiles" : "Load 15 more test profiles (roster of 20)";
+  $("rosterStatus").textContent = "Roster: " + STUDENTS.length + " loaded (original 5" + (extrasLoaded ? " + 15 test profiles" : "") + ")";
+}
+$("loadExtras").addEventListener("click", function(){
+  if(!extrasLoaded){
+    EXTRA_STUDENTS.forEach(function(s){ if(!STUDENTS.some(function(x){return x.id===s.id;})){ STUDENTS.push(s); initStudentState(s); } });
+    extrasLoaded = true;
+  } else {
+    var ids = EXTRA_STUDENTS.map(function(s){return s.id;});
+    for(var i=STUDENTS.length-1;i>=0;i--){ if(ids.indexOf(STUDENTS[i].id)>-1) STUDENTS.splice(i,1); }
+    extrasLoaded = false;
+    if(ids.indexOf(currentStudent)>-1) currentStudent = "maya";
+  }
+  renderCards(); renderPicker(); renderMonitor(); renderRoster();
+  if(!$("view-student").classList.contains("hidden")) renderStation();
+});
+
+/* ---------- Teacher add-student (lands as pending intake) ---------- */
+$("aForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("aName").value.trim(); if(!name) return;
+  var f = { comm:$("aComm").value, learn:$("aLearn").value, likes:$("aLikes").value.trim(), avoid:$("aAvoid").value.trim(), breaks:$("aBreaks").value.trim(), notes:$("aNotes").value.trim() };
+  var summary = "Added by the teacher · Communicates: "+f.comm+" · Learns best: "+f.learn+" · Loves: "+(f.likes||"not said")+" · Avoid: "+(f.avoid||"not said")+" · Breaks: "+(f.breaks||"not said")+" · Notes: "+(f.notes||"none");
+  state.intake.push({ type:"teacher", name:name, extracted:summary, status:"pending", fields:f });
+  renderIntake();
+  $("aDone").textContent = name + " is now pending in New student intake below — check the fields and choose “Approve & create profile” to make them an active student you can select and assign work to.";
+  e.target.reset();
+});
+$("studentPick").addEventListener("change", function(){ currentStudent = this.value; touch(currentStudent); renderStation(); });
+document.addEventListener("click", function(e){
+  var t = e.target;
+  var openId = t.closest && t.closest("[data-open-student]") ? t.closest("[data-open-student]").getAttribute("data-open-student") : null;
+  if(openId){ currentStudent=openId; $("studentPick").value=openId; document.querySelector('[data-view="student"]').click(); touch(openId); return; }
+  var papa = t.closest && t.closest("[data-papa]") ? t.closest("[data-papa]").getAttribute("data-papa") : null;
+  if(papa){ var s=STUDENTS.filter(function(x){return x.id===papa;})[0]; var h=makeHint(s, getStudentLesson(s.id).steps[state.step[s.id]]); h.studentId=s.id; h.studentName=s.name; pushQueue(h); t.textContent="Hint drafted — see the approval queue ↓"; return; }
+  var ap = t.closest && t.closest("[data-approve]") ? t.closest("[data-approve]").getAttribute("data-approve") : null;
+  if(ap!==null && ap!==undefined){ var apIdx=parseInt(ap,10); var peek=state.queue[apIdx];
+    if(peek && peek.type==="lesson"){
+      var lessonTas=document.querySelectorAll('[data-lesson-queue="'+apIdx+'"]'); var lessonEmpty=false;
+      Array.prototype.forEach.call(lessonTas, function(ta2){ var si2=parseInt(ta2.getAttribute("data-lesson-step"),10); if(peek.steps[si2]) peek.steps[si2].q=ta2.value.trim(); if(!ta2.value.trim()) lessonEmpty=true; });
+      if(lessonEmpty){ var lerr=document.querySelector('[data-lesson-error="'+apIdx+'"]'); if(lerr) lerr.classList.remove("hidden"); return; }
+    }
+    else if(peek && peek.type!=="avatar"){ var ta=document.querySelector('[data-edit-queue="'+apIdx+'"]'); var editedText=ta?ta.value.trim():""; if(!editedText){ var err=document.querySelector('[data-edit-error="'+apIdx+'"]'); if(err) err.classList.remove("hidden"); if(ta) ta.focus(); return; } peek.text=ta.value.trim(); peek.edited=peek.originalText ? (peek.text!==peek.originalText.trim()) : false; }
+    var item=state.queue.splice(apIdx,1)[0];
+    if(item.type==="avatar"){ var st=STUDENTS.filter(function(x){return x.id===item.studentId;})[0]; if(st){ if(item.newName) st.name=item.newName; st.avatarColor=item.newColor; st.icon=item.newIcon; } renderCards(); renderPicker(); renderMonitor(); }
+    else if(item.type==="lesson"){
+      state.studentLesson[item.studentId] = { subjectId:item.subjectId, subject:item.subject, topic:item.topic, steps:cloneSteps(item.steps), support:item.support||"" };
+      state.step[item.studentId]=0;
+      state.approved[item.studentId].push({ kind:"New lesson — "+item.subject, text:"Your teacher set your new lesson: "+item.subject+" ("+item.topic+"). Start at Step 1 when you are ready.", edited:true });
+      renderLessonPlanner();
+    }
+    else state.approved[item.studentId].push(item);
+    renderQueue(); if(!$("view-student").classList.contains("hidden")) renderStation(); return; }
+  var rj = t.closest && t.closest("[data-reject]") ? t.closest("[data-reject]").getAttribute("data-reject") : null;
+  if(rj!==null && rj!==undefined){ state.queue.splice(parseInt(rj,10),1); renderQueue(); return; }
+  var io = t.closest && t.closest("[data-intake-ok]") ? t.closest("[data-intake-ok]").getAttribute("data-intake-ok") : null;
+  if(io!==null && io!==undefined){ createProfileFromIntake(parseInt(io,10)); return; }
+  var ih = t.closest && t.closest("[data-intake-no]") ? t.closest("[data-intake-no]").getAttribute("data-intake-no") : null;
+  if(ih!==null && ih!==undefined){ state.intake[parseInt(ih,10)].status="On hold"; renderIntake(); return; }
+  var sn = t.closest && t.closest("[data-seen]") ? t.closest("[data-seen]").getAttribute("data-seen") : null;
+  if(sn!==null && sn!==undefined){ state.inbox[parseInt(sn,10)].seen=true; renderInbox(); return; }
+  var ci = t.closest && t.closest("[data-checkin-resolve]") ? t.closest("[data-checkin-resolve]").getAttribute("data-checkin-resolve") : null;
+  if(ci!==null && ci!==undefined){ var cItem = state.checkIns[parseInt(ci,10)]; if(cItem){ cItem.resolved = true; if(state.checkInFlag[cItem.studentId] && cItem.studentId===currentStudent) state.checkInFlag[cItem.studentId]=false; if(state.lastFeedback[cItem.studentId]) state.lastFeedback[cItem.studentId].checkIn = !!state.checkInFlag[cItem.studentId]; } renderCheckIns(); if(!$("view-student").classList.contains("hidden")) renderStation(); return; }
+});
+
+/* ---------- Download (single-file copy for Pi / email / USB) ---------- */
+function downloadCopy(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "neurolearn-shareable.html";
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+$("dlBtn").addEventListener("click", downloadCopy);
+$("dlBtn2").addEventListener("click", downloadCopy);
+
+/* ---------- Milestone 4 test log & change log ---------- */
+function renderTests(){
+  var passed = state.tests.filter(function(t){return t.result==="Pass";}).length;
+  $("tSummary").textContent = state.tests.length ? state.tests.length + " test(s) recorded · " + passed + " passed" : "No tests recorded yet this session.";
+  $("testList").innerHTML = state.tests.map(function(t){
+    return '<div class="inbox-item"><div class="row between"><strong>'+esc(t.scenario)+'</strong><span class="pill '+(t.result==="Pass"?"ok":t.result==="Fail"?"alert":"pending")+'">'+esc(t.result)+'</span></div>'+
+    '<p class="small" style="margin:.3rem 0">'+esc(t.when)+(t.seconds?' · took '+esc(t.seconds)+'s':'')+(t.note?' · '+esc(t.note):'')+'</p></div>';
+  }).join("");
+}
+function renderChanges(){
+  $("changeList").innerHTML = state.changes.map(function(c){
+    return '<div class="inbox-item"><p class="small" style="margin:0"><strong>'+esc(c.date)+' — '+esc(c.what)+'</strong></p>'+
+    '<p class="small" style="margin:.3rem 0"><span class="muted">Before:</span> '+esc(c.before)+'<br><span class="muted">After:</span> '+esc(c.after)+'</p></div>';
+  }).join("");
+}
+function downloadText(filename, text){
+  var blob = new Blob([text], {type:"text/plain"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+$("tAdd").addEventListener("click", function(){
+  var sel = $("tScenario");
+  state.tests.push({ scenario: sel.options[sel.selectedIndex].text, result:$("tResult").value, seconds:$("tSeconds").value.trim(), note:$("tNote").value.trim(), when:new Date().toLocaleString() });
+  $("tSeconds").value=""; $("tNote").value=""; renderTests();
+});
+$("tDownload").addEventListener("click", function(){
+  var lines = state.tests.map(function(t){ return t.when+" | "+t.scenario+" | "+t.result+(t.seconds?" | "+t.seconds+"s":"")+(t.note?" | "+t.note:""); });
+  downloadText("neurolearn-test-log.txt", "NeuroLearn AI — Milestone 4 scenario test log\nRecorded by the team during testing (standalone build).\n\n" + (lines.length?lines.join("\n"):"No tests recorded yet."));
+});
+$("cAdd").addEventListener("click", function(){
+  var what = $("cWhat").value.trim(); if(!what) return;
+  var d = new Date();
+  var iso = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  state.changes.push({ date:iso, what:what, before:$("cBefore").value.trim()||"—", after:$("cAfter").value.trim()||"—" });
+  $("cWhat").value=""; $("cBefore").value=""; $("cAfter").value=""; renderChanges();
+});
+$("cDownload").addEventListener("click", function(){
+  var lines = state.changes.map(function(c){ return c.date+" — "+c.what+"\n  Before: "+c.before+"\n  After: "+c.after; });
+  downloadText("neurolearn-change-log.txt", "NeuroLearn AI — change log (standalone build)\n\n" + lines.join("\n\n"));
+});
+
+/* ---------- Init ---------- */
+renderCards(); renderQueue(); renderMonitor(); renderCheckIns(); renderFeedbackBank(); renderIntake(); renderInbox(); renderStation(); renderTests(); renderChanges(); renderRoster();
+</script>
+</body>
+</html>

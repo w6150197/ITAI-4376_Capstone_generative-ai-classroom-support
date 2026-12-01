@@ -1,0 +1,4 @@
+NeuroLearn AI — Milestone 4 scenario test log
+Recorded by the team during testing (standalone build).
+
+12/1/2026, 12:23:48 PM | SC1 · Profile exchange — fields preserved | Pass | 60s | Ran on website-Annette

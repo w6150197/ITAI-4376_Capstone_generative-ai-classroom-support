@@ -1,0 +1,4 @@
+NeuroLearn AI — Milestone 4 scenario test log
+Recorded by the team during testing (standalone build).
+
+12/1/2026, 12:46:30 PM | Lesson plan · Teacher changed subject & edited steps before approval | Pass | 60s | ran laptop -Annette

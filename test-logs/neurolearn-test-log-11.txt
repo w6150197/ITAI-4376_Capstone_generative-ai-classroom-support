@@ -1,0 +1,4 @@
+NeuroLearn AI — Milestone 4 scenario test log
+Recorded by the team during testing (standalone build).
+
+12/1/2026, 1:46:43 PM | Feedback · Praise / encouragement shown from the teacher-approved bank; check-in alert after 3 wrong tries | Pass | 60s | Ran on laptop -Annette

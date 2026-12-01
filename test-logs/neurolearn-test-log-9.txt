@@ -1,0 +1,6 @@
+NeuroLearn AI — Milestone 4 scenario test log
+Recorded by the team during testing (standalone build).
+
+12/1/2026, 12:36:11 PM | SC7 · AI-failure fallbacks | Pass | 70s | Laptop -Annette
+12/1/2026, 12:37:52 PM | SC8 · End-to-end — no data leaks between students | Pass | 90s | Ran on laptop-Annette
+12/1/2026, 12:39:03 PM | SC2 · Help alerts — correct student, within 5 seconds | Pass | 5s | Ran on laptop -Annette
