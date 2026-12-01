@@ -113,3 +113,63 @@ safety review is required before any hardware is operated, and none exists yet.
 
 The 90-second inactivity warning, 180-second inactivity alert, and 3-wrong-tries check-in
 threshold are **proposed** — they have not yet been confirmed by an educator.
+
+---
+
+# Setup and operation — the standalone proof of concept
+
+The proof of concept evaluated for Milestone 6 is `standalone/index.html`. It is
+reproducible from this repository alone:
+
+1. Clone or download this repository.
+2. Open `standalone/index.html` in any modern web browser (Chrome, Edge, Firefox, Safari).
+   No installation, no server, no database, no accounts, and no internet connection are
+   required. Everything runs on-device in the browser.
+
+## The three views
+
+- **Parent view** — the intake. Choose the questionnaire or "Write an essay instead."
+  Either path lands in the teacher's pending queue; nothing becomes a student profile
+  until a teacher approves it. The teacher can read the parent's original words on the
+  approval screen.
+- **Teacher view** — the control surface:
+  - *Intake / Add a student* — review pending intakes, edit the carried-over fields, then
+    "Approve & create profile" to make a student active.
+  - *Approval queue* — hints, activities, lesson plans, profile changes, and avatar/name
+    changes wait here. Edit any item before approving; the edited text is what the
+    student receives, marked "Edited by your teacher." Reject sends nothing.
+  - *Lesson planner* — pick a student and a subject (7 elementary subjects, 3 steps
+    each), preview the draft, edit any step, approve to switch that student's station.
+  - *Feedback wording bank* — the praise and encouragement wording students see is
+    edited and pre-approved here. A per-student sensory rule keeps loud-celebration
+    imagery away from sound-sensitive students.
+  - *Teacher monitor* — help requests and inactivity alerts (90-second warning,
+    180-second alert, both proposed thresholds), plus the check-in alert after 3 wrong
+    tries on a step. Each alert resolves independently.
+  - *Test log* — record scenario runs in the app and download the log.
+- **Student view** — pick a station (profile). Work the steps, answer in six modes
+  (tap/point, draw, say/type, AAC, show with objects, lesson options), request help,
+  take a break (breaks auto-pause the inactivity timer). Right answers get praise from
+  the teacher-approved bank; wrong answers get gentle encouragement; answers that
+  cannot be auto-judged (drawings, objects, AAC words) get a neutral acknowledgement
+  and never count toward the check-in alert.
+
+## One complete path (the demonstrated route)
+
+Parent intake (either path) → teacher reviews and approves → active student profile →
+student works a lesson at their station → help request and inactivity alerts reach the
+teacher monitor → teacher drafts/edits/approves a hint → the approved hint, and only
+that hint, reaches the student.
+
+## State and limits
+
+State is held in memory for the session: closing the tab clears it, and separate copies
+of the file do not sync with each other. Adaptations are generated on-device from
+student-profile rules, not by a live model call. All student data is fictional.
+
+## Reproducing the December 1, 2026 test session
+
+The team's own scenario runs (SC1–SC8 plus the feedback/check-in acceptance run) are in
+`test-logs/`. Each log records the scenario, the result, and the elapsed time measured
+by the team. The full results, including the criteria not met at full blueprint trial
+counts, are in the Milestone 5 and Milestone 6 documents under `documents/`.
